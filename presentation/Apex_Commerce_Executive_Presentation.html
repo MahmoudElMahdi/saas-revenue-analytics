@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Commerce - Finance & SaaS Metrics</title>
+    <!-- Reveal.js CSS for Slide Formatting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css" id="theme">
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0F172A; /* Slate 900 */
+            --accent-color: #3B82F6; /* Blue 500 */
+            --positive-color: #10B981; /* Emerald 500 */
+            --negative-color: #EF4444; /* Red 500 */
+            --bg-color: #F8FAFC; /* Slate 50 */
+        }
+        
+        .reveal {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .reveal h2 { 
+            font-size: 1.6em; 
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .reveal h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .reveal h3 { font-size: 1.2em; font-weight: 600; color: #475569; }
+
+        .reveal p, .reveal li {
+            font-size: 0.85em;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .reveal ul {
+            display: block;
+            margin-left: 1.5em;
+        }
+
+        .reveal li { margin-bottom: 20px; }
+
+        /* Highlight classes */
+        .highlight { color: var(--negative-color); font-weight: 700; background: #FEF2F2; padding: 2px 8px; border-radius: 4px; }
+        .positive { color: var(--positive-color); font-weight: 700; background: #ECFDF5; padding: 2px 8px; border-radius: 4px; }
+        .accent { color: var(--accent-color); font-weight: 700; }
+
+        /* Logo watermark */
+        .watermark {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 150px;
+            z-index: 1000;
+            opacity: 0.9;
+        }
+
+        .title-logo {
+            width: 280px;
+            margin-bottom: 30px !important;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        /* Modern Image Placeholder */
+        .image-placeholder {
+            width: 100%;
+            height: 320px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px dashed #94A3B8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto 0;
+            color: #64748B;
+            font-weight: 600;
+            font-size: 0.8em;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .image-placeholder:hover {
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--accent-color);
+        }
+
+        /* Glassmorphism Card for Text */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .flex-col {
+            flex: 1;
+        }
+        
+        /* Table styles */
+        table.agenda {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+        }
+        table.agenda th, table.agenda td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        table.agenda th {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        table.agenda td:first-child {
+            color: var(--accent-color);
+            font-weight: 600;
+            width: 25%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Persistent Logo Watermark -->
+    
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section>
+                <div style="display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.4em; color:#0F172A; letter-spacing:-0.03em; margin-bottom:20px;">
+    <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:linear-gradient(135deg, #3B82F6, #1D4ED8); color:white; border-radius:10px; font-size:0.8em; box-shadow:0 4px 12px rgba(59,130,246,0.3);">▲</span>
+    <span>Apex<span style="color:#3B82F6;">Commerce</span></span>
+</div>
+                <h1>Finance & Recurring Revenue</h1>
+                <h3>Data Analyst Candidate Business Case</h3>
+                <br>
+                <div style="display: inline-block; padding: 8px 24px; background: var(--accent-color); color: white; border-radius: 30px; font-size: 0.6em; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
+                    Final Presentation
+                </div>
+                <p style="margin-top: 30px;"><small style="color: #64748B;">Prepared by: <strong>Mahmoud Elmahdy</strong></small></p>
+            </section>
+
+            <!-- Slide 2: Agenda (Complying with Presentation Table) -->
+            <section>
+                <h2>Agenda</h2>
+                <div class="glass-card">
+                    <table class="agenda">
+                        <tr>
+                            <th>Timing</th>
+                            <th>Content</th>
+                        </tr>
+                        <tr>
+                            <td>5 minutes</td>
+                            <td>Python preparation approach, validation, and data-quality decisions</td>
+                        </tr>
+                        <tr>
+                            <td>10 minutes</td>
+                            <td>Power BI model, DAX measures, and dashboard demonstration</td>
+                        </tr>
+                        <tr>
+                            <td>5 minutes</td>
+                            <td>Business findings and recommendations</td>
+                        </tr>
+                        <tr>
+                            <td>15 minutes</td>
+                            <td>Technical and Finance Q&A</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Slide 3: Python Prep & Data Quality -->
+            <section>
+                <h2>Data Prep & Quality (Python)</h2>
+                <div class="flex-container">
+                    <div class="flex-col glass-card" style="font-size: 0.8em; padding: 20px;">
+                        <h4 style="color: var(--accent-color); margin-top: 0;">Approach & Validation</h4>
+                        <ul style="padding-left: 20px;">
+                            <li><strong>Cleansing:</strong> Removed prefixes, normalized categorical text to Title Case, and standardized diverse date formats.</li>
+                            <li><strong>Referential Integrity:</strong> Identified and isolated "orphan" records in Subscription Changes to ensure a strict relational model.</li>
+                            <li><strong>Semantic Alignment:</strong> Merged 'Cancellation' into 'Churn' to accurately reflect revenue leakage.</li>
+                            <li><strong>Quality Gates:</strong> Automated checks for duplicates, nulls, negative financial values, and unexpected status types prior to CSV export.</li>
+                        </ul>
+                    </div>
+                    <div class="flex-col">
+                        <div class="image-placeholder" style="margin-top: 0;">
+                            [PLACEHOLDER: Snippet of Python code / Data Quality Gates]
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Power BI Semantic Model & DAX -->
+            <section>
+                <h2>Power BI Model & DAX</h2>
+                <div class="flex-container">
+                    <div class="flex-col glass-card" style="font-size: 0.85em; padding: 20px;">
+                        <ul style="margin: 0; padding-left: 20px;">
+                            <li><strong>Star Schema:</strong> Built a clear, performant model surrounding a dedicated `DimDate` table.</li>
+                            <li><strong>DAX Complexity:</strong>
+                                <ul>
+                                    <li>Cumulative `Total ARR` logic adjusting for active dates.</li>
+                                    <li>Dynamic MoM% and YoY% calculations immune to blank periods.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Portability:</strong> Data loading utilizes a dynamic `OutputFolderPath` parameter (Zero hardcoded local paths).</li>
+                        </ul>
+                    </div>
+                    <div class="flex-col">
+                        <div class="image-placeholder" style="margin-top: 0;">
+                            [PLACEHOLDER: Insert Image of Power BI Data Model / Star Schema]
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Slide 5: Dashboard Demonstration -->
+            <section>
+                <h2>Dashboard Demonstration</h2>
+                <div class="glass-card" style="text-align: center; padding: 40px;">
+                    <p style="font-size: 1.2em; font-weight: 600; color: var(--accent-color); margin-bottom: 10px;">Live Walkthrough</p>
+                    <p style="color: #64748B;">(Switching to Power BI Desktop / Service)</p>
+                    <br>
+                    <div style="display: flex; justify-content: center; gap: 20px; font-size: 0.8em; color: #475569;">
+                        <span>✓ Executive Summary</span>
+                        <span>✓ SaaS Metrics</span>
+                        <span>✓ Customers</span>
+                        <span>✓ Professional Services</span>
+                    </div>
+                </div>
+                <div class="image-placeholder" style="height: 150px;">
+                    [PLACEHOLDER: Insert Main Dashboard Screenshot if exporting to PDF]
+                </div>
+            </section>
+
+            <!-- Slide 6: Business Findings (SaaS) -->
+            <section>
+                <h2>Findings: SaaS Metrics</h2>
+                <div class="flex-container">
+                    <div class="flex-col glass-card" style="font-size: 0.8em;">
+                        <h4 style="margin-top: 0; color: #475569;">The Growth Engine</h4>
+                        <ul style="list-style-type: none; padding: 0; margin: 0;">
+                            <li>🟢 <span class="positive">New ARR: +€21.75M</span></li>
+                            <li>🟢 <span class="positive">Expansion ARR: +€3.31M</span> (Led heavily by SMBs)</li>
+                        </ul>
+                        <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 15px 0;">
+                        <h4 style="margin-top: 0; color: #475569;">The Leakage</h4>
+                        <ul style="list-style-type: none; padding: 0; margin: 0;">
+                            <li>🔴 <span class="highlight">Churn ARR: -€4.32M</span> (Severely concentrated in Mid-market)</li>
+                            <li>🔴 <span class="highlight">Contraction ARR: -€1.15M</span></li>
+                        </ul>
+                    </div>
+                    <div class="flex-col">
+                        <div class="image-placeholder" style="margin-top: 0; height: 250px;">
+                            [PLACEHOLDER: Insert "ARR Waterfall" Visual]
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Business Findings (PS) -->
+            <section>
+                <h2>Findings: Professional Services</h2>
+                <div class="glass-card" style="margin-bottom: 20px; font-size: 0.9em;">
+                    <ul>
+                        <li><strong>Strongest Region:</strong> <span class="accent">Europe</span> dominates PS revenue generation (>€6.6M in Consulting alone).</li>
+                        <li><strong>Weakest Region:</strong> <span class="highlight">Latin America</span> consistently produces the lowest PS revenue overall (€1.0M - €1.9M).</li>
+                        <li><strong>Project Types:</strong> <strong>Consulting</strong> generates the highest revenue universally. Integration and Upgrade projects yield comparatively lower revenue.</li>
+                    </ul>
+                </div>
+                <div class="image-placeholder" style="height: 250px; margin-top: 0;">
+                    [PLACEHOLDER: Insert "Revenue by Project Type and Region" Combo Chart]
+                </div>
+            </section>
+
+            <!-- Slide 8: Recommendations -->
+            <section>
+                <h2>Recommended Actions</h2>
+                <div class="flex-container">
+                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
+                        <h4 style="color: var(--negative-color); margin-top: 0;">1. Target Mid-Market Retention</h4>
+                        <p>Mid-market is bleeding €1.90M in Churn.</p>
+                        <ul style="padding-left: 15px;">
+                            <li>Deploy predictive health-scoring algorithms.</li>
+                            <li>Execute proactive outreach campaigns to "at-risk" clients.</li>
+                        </ul>
+                    </div>
+                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
+                        <h4 style="color: var(--positive-color); margin-top: 0;">2. Capitalize on SMB Playbooks</h4>
+                        <p>SMBs show a tremendous propensity to expand (€1.67M).</p>
+                        <ul style="padding-left: 15px;">
+                            <li>Productize successful SMB upsell journeys via standardized packages.</li>
+                        </ul>
+                    </div>
+                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
+                        <h4 style="color: var(--accent-color); margin-top: 0;">3. Restructure LATAM PS</h4>
+                        <p>LATAM trails all regions significantly.</p>
+                        <ul style="padding-left: 15px;">
+                            <li>Investigate delivery inefficiencies vs. market penetration.</li>
+                            <li>Optimize mix toward high-yield Consulting projects.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Q&A -->
+            <section>
+                <div style="display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.4em; color:#0F172A; letter-spacing:-0.03em; margin-bottom:20px;">
+    <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:linear-gradient(135deg, #3B82F6, #1D4ED8); color:white; border-radius:10px; font-size:0.8em; box-shadow:0 4px 12px rgba(59,130,246,0.3);">▲</span>
+    <span>Apex<span style="color:#3B82F6;">Commerce</span></span>
+</div>
+                <h1>Q&A</h1>
+                <div class="glass-card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <p style="font-size: 1.1em; font-weight: 600; color: var(--primary-color);">Open for Technical and Finance Questions</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            controls: true,
+            progress: true,
+            center: false,
+            margin: 0.1,
+            transition: 'fade', // Modern fade transition
+            backgroundTransition: 'fade'
+        });
+    </script>
+</body>
+</html>
