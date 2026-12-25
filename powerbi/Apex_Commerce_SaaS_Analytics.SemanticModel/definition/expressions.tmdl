@@ -1,0 +1,7 @@
+expression OutputFolderPath = "C:\Users\MahmoudElmahdy\Documents\GitHub\saas-revenue-analytics\output\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3c63afe3-acc4-46a2-8c38-46c4979aef58
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,330 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "aa995ccc6d8722ebea60",
+  "position": {
+    "x": 0,
+    "y": 62.857142857142861,
+    "z": 0,
+    "height": 1017.1428571428572,
+    "width": 1920.0000000000002,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Year Month"
+                }
+              },
+              "queryRef": "DimDate.Year Month",
+              "nativeQueryRef": "Year Month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "Starting ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Starting ARR",
+              "nativeQueryRef": "Starting ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "New ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.New ARR",
+              "nativeQueryRef": "New ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "Expansion ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Expansion ARR",
+              "nativeQueryRef": "Expansion ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "Contraction ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Contraction ARR",
+              "nativeQueryRef": "Contraction ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "Churn ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Churn ARR",
+              "nativeQueryRef": "Churn ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "MRR Change"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Total MRR Change",
+              "nativeQueryRef": "Total MRR Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "ARR Change"
+                }
+              },
+              "queryRef": "Key_Measures_Table.ARR Change",
+              "nativeQueryRef": "ARR Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "Total ARR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.Total ARR",
+              "nativeQueryRef": "Total ARR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "GRR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.GRR",
+              "nativeQueryRef": "GRR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RR_Measures"
+                    }
+                  },
+                  "Property": "NRR"
+                }
+              },
+              "queryRef": "Key_Measures_Table.NRR",
+              "nativeQueryRef": "NRR"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Year Month"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None sparse'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detailed Revenue Breakdown'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

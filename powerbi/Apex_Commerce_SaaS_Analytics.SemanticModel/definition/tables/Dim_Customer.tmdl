@@ -1,0 +1,116 @@
+table Dim_Customer
+	lineageTag: a72bb9bf-8abe-43ad-9242-beebf6aa646e
+
+	column Customer_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 65412e4d-2236-4598-8e2c-8bacc27715d9
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Name
+		dataType: string
+		lineageTag: 0d6670cf-fe55-477d-8259-674b771e16c2
+		summarizeBy: none
+		sourceColumn: Customer_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 8cc0ddaf-a6a9-4f14-b155-94db9cb275e5
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 34983da2-ed6f-49da-b94e-b93d15dce504
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		lineageTag: 4d49383c-9d3d-4b1b-b7e7-d1aa59d6040e
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Go_Live_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bffca950-473f-46b2-86c0-ccbd03be423e
+		summarizeBy: none
+		sourceColumn: Go_Live_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Segment
+		dataType: string
+		lineageTag: fd7e5af9-97bf-4399-9308-558d5cb5391e
+		summarizeBy: none
+		sourceColumn: Segment
+		sortByColumn: Segment_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Subscription_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cd1768e0-b50c-4968-ae93-caca0ee95b1d
+		summarizeBy: none
+		sourceColumn: First_Subscription_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cohort_Month
+		dataType: string
+		lineageTag: 4d19ef20-4ae8-4362-8328-e5a4616bf317
+		summarizeBy: none
+		sourceColumn: Cohort_Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cohort_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e1c42182-3401-4861-a717-0a49e48ce038
+		summarizeBy: none
+		sourceColumn: Cohort_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9371017-3217-4ff2-a07e-99405dbd830c
+		summarizeBy: none
+		sourceColumn: Segment_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customer = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(OutputFolderPath & "Dim_Customer.csv"), [Delimiter = ",", Columns = 11, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Customer_Key", Int64.Type}, {"Customer_Name", type text}, {"Region", type text}, {"Country", type text}, {"Industry", type text}, {"Go_Live_Date", type date}, {"Segment", type text}, {"Segment_Sort", Int64.Type}, {"First_Subscription_Date", type date}, {"Cohort_Month", type text}, {"Cohort_Year", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

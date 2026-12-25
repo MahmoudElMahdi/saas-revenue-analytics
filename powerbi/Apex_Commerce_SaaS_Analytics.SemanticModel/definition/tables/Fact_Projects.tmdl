@@ -1,0 +1,92 @@
+table Fact_Projects
+	lineageTag: b88f624a-ea3c-4b5e-a8b9-3309fa22e860
+
+	column Project_Key
+		dataType: string
+		lineageTag: 69b3431c-0412-4495-aca8-ef71368f0a9c
+		summarizeBy: none
+		sourceColumn: Project_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 460e8b57-0c6b-46cb-b0b7-e33723febd83
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Type
+		dataType: string
+		lineageTag: 44b4c115-6431-4a77-8c47-f616fa1cc9d9
+		summarizeBy: none
+		sourceColumn: Project_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 6a092271-6d34-4ccc-a11c-cbbc8feae592
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 47735d19-255f-4862-9fae-186aed81987b
+		summarizeBy: none
+		sourceColumn: Start_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column End_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 383e3571-9099-4127-857b-d235cb1c2e65
+		summarizeBy: none
+		sourceColumn: End_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Total_Revenue_EUR
+		dataType: double
+		lineageTag: c2a6046b-d4d9-465b-b3d3-c3e8000d58a9
+		summarizeBy: sum
+		sourceColumn: Total_Revenue_EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Hours
+		dataType: int64
+		formatString: 0
+		lineageTag: b6b12eea-74d5-46a9-bd5a-fabe8aa0c3e2
+		summarizeBy: sum
+		sourceColumn: Total_Hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Projects = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(OutputFolderPath & "Fact_Projects.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Project_Key", type text}, {"Customer_Key", Int64.Type}, {"Project_Type", type text}, {"Status", type text}, {"Start_Date", type date}, {"End_Date", type date}, {"Total_Revenue_EUR", type number}, {"Total_Hours", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

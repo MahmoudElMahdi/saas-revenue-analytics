@@ -1,0 +1,48 @@
+table 'ProjectType & Region'
+	lineageTag: 848f3c5e-a768-44c2-935f-07390e3d3d5d
+
+	column 'ProjectType & Region'
+		lineageTag: c2853b9f-067a-403a-921d-93c86f839843
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'ProjectType & Region Order'
+
+		relatedColumnDetails
+			groupByColumn: 'ProjectType & Region Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ProjectType & Region Fields'
+		isHidden
+		lineageTag: f46d53c4-ce00-47bc-9884-698182d86b82
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'ProjectType & Region Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ProjectType & Region Order'
+		isHidden
+		formatString: 0
+		lineageTag: 5350005a-fd00-4dab-925f-95c598259245
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ProjectType & Region' = calculated
+		mode: import
+		source =
+				{
+				    ("Project_Type", NAMEOF('Fact_Projects'[Project_Type]), 0),
+				    ("Region", NAMEOF('Dim_Customer'[Region]), 1)
+				}
+
+	annotation PBI_Id = b285b07e35924ebeab478d3572f49fba
+

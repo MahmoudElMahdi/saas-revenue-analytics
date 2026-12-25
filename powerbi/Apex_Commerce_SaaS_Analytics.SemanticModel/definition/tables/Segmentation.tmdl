@@ -1,0 +1,49 @@
+table Segmentation
+	lineageTag: 7b05bde5-1eee-4c3b-b48e-971ba22dd938
+
+	column Segmentation
+		lineageTag: c389f8a7-332e-4398-ab6f-3404ad7d47f4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Segmentation Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Segmentation Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segmentation Fields'
+		isHidden
+		lineageTag: b6b9d32f-6504-45f0-9539-3062d2bd1723
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Segmentation Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segmentation Order'
+		isHidden
+		formatString: 0
+		lineageTag: 034e168a-effc-4b90-8cba-3b722b853887
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segmentation = calculated
+		mode: import
+		source =
+				{
+				    ("Industry", NAMEOF('Dim_Customer'[Industry]), 0),
+				    ("Region", NAMEOF('Dim_Customer'[Region]), 1),
+				    ("Segment", NAMEOF('Dim_Customer'[Segment]), 2)
+				}
+
+	annotation PBI_Id = a8cc3d46894d4e789b8bf6fc0410daf3
+

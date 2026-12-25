@@ -1,0 +1,144 @@
+table Fact_MRR_Monthly_Snapshot
+	lineageTag: aa813ea3-80c2-47b7-874e-e526a3277f86
+
+	column Snapshot_Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4c3dd4a7-07e5-489f-a99c-68556322a1e8
+		summarizeBy: none
+		sourceColumn: Snapshot_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearMonth
+		dataType: string
+		lineageTag: 5b731071-29a0-457c-a784-f9025b28cdfd
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subscription_ID
+		dataType: string
+		lineageTag: 07bc5dc6-dfad-4a52-a0cc-13e9b4b370f9
+		summarizeBy: none
+		sourceColumn: Subscription_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96ca7b50-1e43-4103-b39c-1530456f568f
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a110b2d4-7801-4449-aa56-87258f08f2d1
+		summarizeBy: none
+		sourceColumn: Product_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Billing_Frequency
+		dataType: string
+		lineageTag: 18cbda66-04b5-4bf5-b1cd-9213bb80b8a3
+		summarizeBy: none
+		sourceColumn: Billing_Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beginning_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: b625409c-f17b-477c-ad43-ea842c9d33f3
+		summarizeBy: sum
+		sourceColumn: Beginning_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column New_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f900da2-c896-401c-b890-935cdb381478
+		summarizeBy: sum
+		sourceColumn: New_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expansion_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f1e77e0-d789-4114-89ea-a986c3befc98
+		summarizeBy: sum
+		sourceColumn: Expansion_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contraction_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: e9d68c9b-1dfd-4c3e-8f25-77d57e356097
+		summarizeBy: sum
+		sourceColumn: Contraction_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Churn_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: 11c8a7e5-119c-4a69-bc12-e35c4cf93f04
+		summarizeBy: sum
+		sourceColumn: Churn_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ending_MRR
+		dataType: int64
+		formatString: 0
+		lineageTag: 0df32de9-d68b-4afd-880c-f06821ad787f
+		summarizeBy: sum
+		sourceColumn: Ending_MRR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ending_ARR
+		dataType: int64
+		formatString: 0
+		lineageTag: 871e14a3-7f32-4c15-8a7a-dc9a183c90ab
+		summarizeBy: sum
+		sourceColumn: Ending_ARR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Active_Subscription
+		dataType: boolean
+		lineageTag: 28285d6e-51b3-409e-957d-7bd0dc7545e0
+		summarizeBy: none
+		sourceColumn: Is_Active_Subscription
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_MRR_Monthly_Snapshot = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(OutputFolderPath & "Fact_MRR_Monthly_Snapshot.csv"), [Delimiter = ",", Columns = 14, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Snapshot_Date", type date}, {"YearMonth", type text}, {"Subscription_ID", type text}, {"Customer_Key", Int64.Type}, {"Product_Key", Int64.Type}, {"Billing_Frequency", type text}, {"Beginning_MRR", Int64.Type}, {"New_MRR", Int64.Type}, {"Expansion_MRR", Int64.Type}, {"Contraction_MRR", Int64.Type}, {"Churn_MRR", Int64.Type}, {"Ending_MRR", Int64.Type}, {"Ending_ARR", Int64.Type}, {"Is_Active_Subscription", type logical}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

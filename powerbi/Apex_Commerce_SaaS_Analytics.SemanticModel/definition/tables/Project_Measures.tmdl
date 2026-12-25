@@ -1,0 +1,82 @@
+table Project_Measures
+	lineageTag: bedbe267-9126-485c-931a-1dc400b8523e
+
+	measure 'Total Hours' = SUM('Fact_Projects'[Total_Hours])
+		formatString: 0
+		lineageTag: 2b313bf6-cf1f-40de-ab81-c3af00a70fee
+
+	measure 'Total Services Revenue' = SUM('Fact_Projects'[Total_Revenue_EUR])
+		lineageTag: 821b95e7-9fc9-4b4d-a6fc-1c9953060344
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Hour' =
+			DIVIDE(
+			    [Total Services Revenue],
+			    [Total Hours],
+			    0
+			)
+		lineageTag: d259f6c0-f3b6-4784-bad0-cac5ea22fd10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Projects' = DISTINCTCOUNT('Fact_Projects'[Project_Key])
+		formatString: 0
+		lineageTag: 09dce81c-3cac-451c-9a17-2ddddcb0444b
+
+	measure 'Revenue Point Color' = ```
+			
+			IF(
+			    ISBLANK([Total Services Revenue]),
+			    BLANK(),
+			    
+			    -- Filter the months that are not blank
+			    VAR ValidMonths = 
+			        FILTER(
+			            ALLSELECTED('DimDate'[Year Month]),
+			            NOT ISBLANK([Total Services Revenue])
+			        )
+			        
+			    -- Sort based on the actuall months
+			    VAR RankAsc = RANKX(ValidMonths, [Total Services Revenue], , ASC, DENSE)
+			    VAR RankDesc = RANKX(ValidMonths, [Total Services Revenue], , DESC, DENSE)
+			    
+			    RETURN
+			    SWITCH(
+			        TRUE(),
+			        RankDesc = 1, "#28A745", -- Green for maximum
+			        RankAsc <= 2, "#DC3545", -- Red for minimum
+			        BLANK() 
+			    )
+			)
+			```
+		lineageTag: 71f775f4-97ac-4ca8-889c-07a84e313372
+
+	measure 'AVG Rev' = AVERAGE('Fact_Projects'[Total_Revenue_EUR])
+		lineageTag: 7cc0c238-3123-49da-8b01-a7aefb75c56c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recognized Services Revenue' =
+			
+			CALCULATE(
+			    [Total Services Revenue],
+			    USERELATIONSHIP('DimDate'[Date], 'Fact_Projects'[End_Date])
+			)
+		lineageTag: f61e8545-1c59-4b03-8b2d-698ea4e0889c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Project_Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

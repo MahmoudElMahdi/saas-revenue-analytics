@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Apex_Commerce_SaaS_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "79935c19-60e9-41ae-9f43-b845c7893a6a"
+  }
+}

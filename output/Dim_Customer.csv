@@ -1,0 +1,301 @@
+Customer_Key,Customer_Name,Region,Country,Industry,Go_Live_Date,Segment,Segment_Sort,First_Subscription_Date,Cohort_Month,Cohort_Year
+100001,Pioneer Wholesale Holdings,Europe,France,Healthcare,2022-02-07,Mid-market,2,2025-02-05,2025-02,2025
+100002,Metro Materials Inc.,North America,Canada,Distribution,2021-09-04,SMB,1,2023-04-23,2023-04,2023
+100003,Apex Solutions Ltd,North America,Canada,Distribution,2021-12-24,SMB,1,2023-09-19,2023-09,2023
+100004,Nova Materials LLC,North America,Canada,Food & Beverage,2024-11-30,SMB,1,2024-01-02,2024-01,2024
+100005,Apex Manufacturing Group,Europe,Sweden,Healthcare,2024-12-31,Mid-market,2,2024-01-02,2024-01,2024
+100006,Atlas Materials Ltd,North America,United States,Food & Beverage,2024-02-04,Mid-market,2,2025-08-26,2025-08,2025
+100007,Blue Manufacturing Ltd,North America,United States,Automotive,2019-07-02,SMB,1,2023-10-09,2023-10,2023
+100008,Summit Foods B.V.,Latin America,Brazil,Construction,2022-07-22,SMB,1,2023-02-28,2023-02,2023
+100009,Bright Technology Holdings,North America,Canada,Distribution,2019-02-06,Mid-market,2,2025-06-11,2025-06,2025
+100010,Apex Equipment Ltd,Latin America,Chile,Technology,2025-03-01,SMB,1,2024-07-07,2024-07,2024
+100011,Atlas Technology Ltd,Europe,Sweden,Technology,2019-03-02,SMB,1,2024-04-03,2024-04,2024
+100012,Vertex Distribution Ltd,Asia Pacific,New Zealand,Wholesale,2020-06-07,SMB,1,2024-03-18,2024-03,2024
+100013,Dynamic Trading S.A.,Europe,Germany,Technology,2023-11-21,SMB,1,2023-02-09,2023-02,2023
+100014,Core Solutions B.V.,Asia Pacific,Singapore,Distribution,2022-04-03,Mid-market,2,2023-12-09,2023-12,2023
+100015,Metro Distribution LLC,Asia Pacific,Japan,Construction,2019-09-02,Mid-market,2,2024-02-27,2024-02,2024
+100016,Atlas Manufacturing Inc.,North America,Canada,Manufacturing,2022-08-30,Mid-market,2,2023-02-23,2023-02,2023
+100017,Apex Solutions GmbH,Asia Pacific,Australia,Technology,2024-11-23,SMB,1,2023-04-17,2023-04,2023
+100018,Prime Trading GmbH,Asia Pacific,New Zealand,Food & Beverage,2020-05-13,Enterprise,3,2023-12-20,2023-12,2023
+100019,Core Supply Holdings,North America,Canada,Healthcare,2019-08-08,Mid-market,2,2024-06-21,2024-06,2024
+100020,Global Foods S.A.,Latin America,Brazil,Healthcare,2020-12-31,Mid-market,2,2024-01-03,2024-01,2024
+100021,Vertex Equipment Inc.,Europe,Germany,Automotive,2021-09-27,Enterprise,3,2023-07-20,2023-07,2023
+100022,Atlas Equipment S.A.,Asia Pacific,Australia,Automotive,2023-12-26,SMB,1,2023-04-23,2023-04,2023
+100023,Core Supply Holdings,North America,United States,Food & Beverage,2022-08-21,SMB,1,2023-10-09,2023-10,2023
+100024,Global Systems Holdings,Asia Pacific,Australia,Automotive,2022-05-03,SMB,1,2024-07-20,2024-07,2024
+100025,Apex Automotive Holdings,Europe,France,Construction,2024-07-26,SMB,1,2024-06-14,2024-06,2024
+100026,Metro Manufacturing B.V.,Asia Pacific,Australia,Construction,2024-12-21,SMB,1,2025-09-19,2025-09,2025
+100027,Vertex Medical Inc.,Middle East,United Arab Emirates,Manufacturing,2024-05-29,Mid-market,2,2025-06-28,2025-06,2025
+100028,Global Distribution Group,North America,United States,Construction,2024-08-14,Mid-market,2,2023-06-29,2023-06,2023
+100029,Summit Solutions Holdings,Asia Pacific,New Zealand,Automotive,2024-09-08,Mid-market,2,2024-10-01,2024-10,2024
+100030,Core Automotive B.V.,Middle East,Saudi Arabia,Food & Beverage,2019-04-21,Mid-market,2,2023-01-17,2023-01,2023
+100031,Summit Manufacturing Inc.,Europe,Sweden,Unknown,2024-08-10,SMB,1,2023-08-04,2023-08,2023
+100032,Blue Materials Group,Europe,France,Unknown,2023-08-14,Mid-market,2,2024-09-02,2024-09,2024
+100033,Evergreen Supply Holdings,Europe,Netherlands,Technology,2020-07-07,SMB,1,2024-07-06,2024-07,2024
+100034,Global Manufacturing GmbH,North America,United States,Healthcare,2019-12-19,SMB,1,2023-06-17,2023-06,2023
+100035,Blue Industrial Holdings,Asia Pacific,Japan,Construction,2020-03-19,Mid-market,2,2023-05-11,2023-05,2023
+100036,United Solutions Ltd,Latin America,Mexico,Distribution,2021-12-30,SMB,1,2024-05-29,2024-05,2024
+100037,Core Materials LLC,North America,Canada,Manufacturing,2023-12-10,SMB,1,2024-09-10,2024-09,2024
+100038,Blue Distribution Holdings,Asia Pacific,Japan,Food & Beverage,2024-05-15,Mid-market,2,2024-12-20,2024-12,2024
+100039,Evergreen Systems GmbH,Middle East,United Arab Emirates,Automotive,2020-10-12,Enterprise,3,2023-04-18,2023-04,2023
+100040,United Supply LLC,Middle East,Egypt,Distribution,2022-12-09,Mid-market,2,2025-02-27,2025-02,2025
+100041,Bright Wholesale Group,Europe,France,Technology,2024-03-10,Mid-market,2,2023-04-22,2023-04,2023
+100042,Prime Solutions GmbH,Europe,Netherlands,Healthcare,2019-02-17,SMB,1,2023-10-12,2023-10,2023
+100043,Core Equipment Ltd,North America,United States,Wholesale,2025-04-12,Enterprise,3,2023-11-13,2023-11,2023
+100044,Atlas Systems Ltd,North America,Canada,Healthcare,2023-06-26,Enterprise,3,2024-08-29,2024-08,2024
+100045,Core Technology S.A.,North America,United States,Wholesale,2021-08-15,SMB,1,2023-03-25,2023-03,2023
+100046,Metro Industrial Group,Europe,Netherlands,Healthcare,2021-11-09,SMB,1,2023-05-26,2023-05,2023
+100047,Metro Supply Holdings,Asia Pacific,Japan,Manufacturing,2021-02-26,SMB,1,2025-04-07,2025-04,2025
+100048,Bright Solutions Holdings,North America,Canada,Food & Beverage,2024-01-19,SMB,1,2023-12-11,2023-12,2023
+100049,Prime Distribution B.V.,Europe,Germany,Food & Beverage,2023-08-20,Mid-market,2,2023-06-09,2023-06,2023
+100050,United Distribution Group,Middle East,Saudi Arabia,Wholesale,2021-11-20,SMB,1,2024-11-11,2024-11,2024
+100051,Apex Systems Group,Middle East,United Arab Emirates,Automotive,2023-07-07,Enterprise,3,2024-11-10,2024-11,2024
+100052,Pioneer Supply GmbH,Europe,Netherlands,Manufacturing,2023-07-14,SMB,1,2023-03-04,2023-03,2023
+100053,Prime Supply Inc.,North America,Canada,Manufacturing,2020-06-03,SMB,1,2024-01-05,2024-01,2024
+100054,Blue Manufacturing GmbH,Asia Pacific,Singapore,Food & Beverage,2023-12-27,SMB,1,2023-12-15,2023-12,2023
+100055,Pioneer Industrial Ltd,North America,United States,Technology,2020-12-08,Enterprise,3,2023-09-29,2023-09,2023
+100056,Dynamic Supply Group,North America,Canada,Food & Beverage,2022-09-05,SMB,1,2024-01-14,2024-01,2024
+100057,Dynamic Systems Inc.,Asia Pacific,Japan,Food & Beverage,2023-03-30,SMB,1,2023-07-17,2023-07,2023
+100058,Blue Medical S.A.,Europe,Belgium,Technology,2019-01-04,SMB,1,2023-05-27,2023-05,2023
+100059,Prime Materials Ltd,Europe,Germany,Distribution,2023-06-11,Enterprise,3,2025-03-28,2025-03,2025
+100060,Summit Systems Group,North America,United States,Food & Beverage,2025-03-09,Mid-market,2,2024-08-19,2024-08,2024
+100061,Prime Foods Ltd,North America,Canada,Technology,2019-08-28,Mid-market,2,2025-01-15,2025-01,2025
+100062,Metro Manufacturing B.V.,North America,United States,Automotive,2021-11-08,SMB,1,2024-03-14,2024-03,2024
+100063,United Solutions Holdings,Europe,France,Automotive,2024-12-09,Mid-market,2,2023-07-14,2023-07,2023
+100064,Apex Materials Holdings,Middle East,Egypt,Wholesale,2024-01-10,Enterprise,3,2025-04-30,2025-04,2025
+100065,Nova Trading LLC,Europe,France,Healthcare,2019-01-23,Enterprise,3,2023-09-28,2023-09,2023
+100066,Apex Distribution LLC,Middle East,Saudi Arabia,Technology,2019-10-25,SMB,1,2025-01-31,2025-01,2025
+100067,Evergreen Trading S.A.,Asia Pacific,Singapore,Construction,2024-10-24,Mid-market,2,2023-04-05,2023-04,2023
+100068,Blue Systems S.A.,North America,Canada,Technology,2023-02-11,SMB,1,2023-08-03,2023-08,2023
+100069,Blue Automotive Inc.,North America,United States,Technology,2021-06-08,Mid-market,2,2023-02-05,2023-02,2023
+100070,Global Technology LLC,Europe,Sweden,Food & Beverage,2020-05-14,SMB,1,2024-03-10,2024-03,2024
+100071,Nova Solutions Inc.,Europe,Netherlands,Distribution,2019-01-22,Mid-market,2,2024-08-23,2024-08,2024
+100072,Blue Wholesale Holdings,Asia Pacific,Australia,Distribution,2019-02-12,SMB,1,2023-09-02,2023-09,2023
+100073,Blue Medical Group,Europe,France,Wholesale,2020-07-14,Mid-market,2,2023-04-22,2023-04,2023
+100074,Vertex Automotive B.V.,North America,United States,Distribution,2025-02-18,SMB,1,2024-09-09,2024-09,2024
+100075,Atlas Supply GmbH,Latin America,Chile,Construction,2020-03-12,Enterprise,3,2025-07-06,2025-07,2025
+100076,Blue Technology LLC,Europe,France,Technology,2024-08-26,Mid-market,2,2023-01-21,2023-01,2023
+100077,Blue Foods Inc.,Europe,United Kingdom,Distribution,2024-09-14,Enterprise,3,2023-08-10,2023-08,2023
+100078,Pioneer Technology LLC,Middle East,Egypt,Manufacturing,2019-07-30,SMB,1,2023-02-01,2023-02,2023
+100079,Pioneer Industrial S.A.,North America,United States,Construction,2024-04-21,SMB,1,2023-02-24,2023-02,2023
+100080,Vertex Industrial B.V.,Europe,Germany,Technology,2022-05-16,Mid-market,2,2024-01-15,2024-01,2024
+100081,Summit Components Ltd,Europe,Germany,Construction,2023-03-30,SMB,1,2023-10-13,2023-10,2023
+100082,Pioneer Equipment Holdings,Asia Pacific,Singapore,Construction,2020-05-12,Mid-market,2,2023-04-03,2023-04,2023
+100083,Metro Technology B.V.,Europe,France,Construction,2022-05-09,Mid-market,2,2024-01-27,2024-01,2024
+100084,Evergreen Materials GmbH,North America,Canada,Construction,2023-02-14,SMB,1,2024-04-04,2024-04,2024
+100085,Metro Technology Ltd,Europe,Belgium,Healthcare,2023-07-25,SMB,1,2024-11-06,2024-11,2024
+100086,Vertex Solutions Ltd,Latin America,Brazil,Wholesale,2019-10-28,Mid-market,2,2023-06-04,2023-06,2023
+100087,Dynamic Automotive GmbH,Asia Pacific,New Zealand,Healthcare,2024-02-01,SMB,1,2023-08-02,2023-08,2023
+100088,Core Trading Holdings,Europe,Netherlands,Wholesale,2021-02-06,Mid-market,2,2023-06-11,2023-06,2023
+100089,Dynamic Manufacturing GmbH,Asia Pacific,New Zealand,Food & Beverage,2019-07-03,SMB,1,2024-03-23,2024-03,2024
+100090,Blue Materials LLC,Middle East,United Arab Emirates,Healthcare,2019-05-26,SMB,1,2023-01-12,2023-01,2023
+100091,Metro Automotive Holdings,Middle East,Saudi Arabia,Automotive,2024-04-15,SMB,1,2023-05-16,2023-05,2023
+100092,Bright Technology Holdings,Latin America,Mexico,Manufacturing,2023-04-21,Mid-market,2,2023-06-21,2023-06,2023
+100093,Metro Distribution Inc.,North America,United States,Distribution,2022-06-22,Mid-market,2,2023-01-22,2023-01,2023
+100094,Dynamic Supply Ltd,Europe,Sweden,Manufacturing,2022-01-09,Mid-market,2,2024-11-29,2024-11,2024
+100095,Prime Wholesale GmbH,Middle East,Saudi Arabia,Technology,2020-03-28,Mid-market,2,2023-07-12,2023-07,2023
+100096,Vertex Systems Ltd,Europe,United Kingdom,Automotive,2024-04-02,SMB,1,2025-04-14,2025-04,2025
+100097,United Systems Inc.,North America,United States,Automotive,2025-03-03,Mid-market,2,2024-01-26,2024-01,2024
+100098,Global Foods Ltd,North America,United States,Construction,2023-07-22,SMB,1,2023-03-12,2023-03,2023
+100099,Pioneer Manufacturing B.V.,North America,Canada,Automotive,2023-04-07,Enterprise,3,2023-05-30,2023-05,2023
+100100,Bright Systems S.A.,Middle East,Egypt,Wholesale,2020-02-29,SMB,1,2024-03-28,2024-03,2024
+100101,Core Automotive Inc.,Europe,Netherlands,Technology,2019-10-06,SMB,1,2025-02-16,2025-02,2025
+100102,Evergreen Medical B.V.,North America,Canada,Food & Beverage,2020-12-30,Mid-market,2,2023-01-28,2023-01,2023
+100103,Core Equipment Inc.,Asia Pacific,Japan,Food & Beverage,2022-10-05,SMB,1,2025-08-03,2025-08,2025
+100104,Apex Materials Llc,North America,Canada,Manufacturing,2020-09-08,SMB,1,2025-09-27,2025-09,2025
+100105,Nova Distribution S.A.,North America,United States,Manufacturing,2022-02-12,Mid-market,2,2025-05-03,2025-05,2025
+100106,Dynamic Distribution LLC,Europe,United Kingdom,Technology,2025-01-03,SMB,1,2024-11-24,2024-11,2024
+100107,Metro Solutions Inc.,Europe,Germany,Construction,2023-01-27,SMB,1,2023-02-20,2023-02,2023
+100108,United Industrial Group,Europe,Germany,Construction,2022-03-19,Mid-market,2,2024-05-19,2024-05,2024
+100109,Bright Equipment Inc.,Asia Pacific,New Zealand,Unknown,2024-08-24,Enterprise,3,2023-08-19,2023-08,2023
+100110,United Technology Holdings,Europe,United Kingdom,Healthcare,2020-12-14,Mid-market,2,2023-05-12,2023-05,2023
+100111,Evergreen Components Ltd,Middle East,Saudi Arabia,Distribution,2023-12-20,SMB,1,2025-07-16,2025-07,2025
+100112,Bright Trading GmbH,North America,Canada,Healthcare,2025-06-03,SMB,1,2024-01-15,2024-01,2024
+100113,Apex Equipment B.V.,Europe,Netherlands,Food & Beverage,2019-02-28,Mid-market,2,2024-05-14,2024-05,2024
+100114,Vertex Manufacturing GmbH,Middle East,Egypt,Construction,2020-04-04,Enterprise,3,2023-05-01,2023-05,2023
+100115,United Systems Ltd,Asia Pacific,Singapore,Distribution,2021-07-28,SMB,1,2023-04-02,2023-04,2023
+100116,Pioneer Solutions Holdings,Asia Pacific,Japan,Automotive,2024-09-23,SMB,1,2023-05-12,2023-05,2023
+100117,Vertex Distribution S.A.,Asia Pacific,Japan,Healthcare,2025-03-08,Mid-market,2,2023-06-25,2023-06,2023
+100118,Core Solutions S.A.,Asia Pacific,Singapore,Distribution,2021-11-01,Mid-market,2,2023-06-14,2023-06,2023
+100119,Evergreen Trading Holdings,Europe,Sweden,Distribution,2022-03-30,Enterprise,3,2024-03-26,2024-03,2024
+100120,Dynamic Wholesale Holdings,Latin America,Brazil,Technology,2022-06-05,Enterprise,3,2023-11-17,2023-11,2023
+100121,Nova Equipment Holdings,North America,United States,Food & Beverage,2021-03-07,SMB,1,2025-07-12,2025-07,2025
+100122,Prime Materials B.V.,North America,United States,Wholesale,2021-11-09,Enterprise,3,2024-12-28,2024-12,2024
+100123,Metro Distribution Group,Middle East,Egypt,Automotive,2021-07-03,SMB,1,2023-03-20,2023-03,2023
+100124,Pioneer Foods Holdings,Asia Pacific,Japan,Technology,2021-09-20,SMB,1,2024-08-05,2024-08,2024
+100125,Nova Trading B.V.,Europe,Germany,Wholesale,2024-10-16,SMB,1,2023-06-12,2023-06,2023
+100126,Atlas Materials LLC,Europe,Germany,Technology,2024-10-03,Enterprise,3,2023-07-25,2023-07,2023
+100127,Apex Medical LLC,North America,United States,Wholesale,2022-09-10,Mid-market,2,2023-08-25,2023-08,2023
+100128,Core Manufacturing GmbH,Europe,Belgium,Construction,2022-10-01,Mid-market,2,2023-09-23,2023-09,2023
+100129,Nova Solutions LLC,North America,Canada,Manufacturing,2023-12-11,Mid-market,2,2025-08-30,2025-08,2025
+100130,Nova Technology Holdings,Middle East,Egypt,Manufacturing,2024-09-09,Mid-market,2,2023-02-15,2023-02,2023
+100131,Dynamic Foods Group,Europe,Sweden,Distribution,2020-10-29,Mid-market,2,2023-07-02,2023-07,2023
+100132,Apex Supply LLC,Europe,United Kingdom,Healthcare,2024-05-14,SMB,1,2023-08-20,2023-08,2023
+100133,Bright Materials LLC,Europe,Germany,Food & Beverage,2022-12-23,SMB,1,2023-12-31,2023-12,2023
+100134,Evergreen Equipment Holdings,Europe,France,Distribution,2019-09-17,SMB,1,2024-01-19,2024-01,2024
+100135,Prime Distribution LLC,North America,United States,Manufacturing,2020-09-07,SMB,1,2024-03-17,2024-03,2024
+100136,Global Medical LLC,North America,Canada,Healthcare,2025-06-16,SMB,1,2024-03-25,2024-03,2024
+100137,Dynamic Industrial Inc.,Asia Pacific,Australia,Manufacturing,2021-01-14,Mid-market,2,2024-04-15,2024-04,2024
+100138,Apex Solutions Group,Latin America,Chile,Technology,2025-12-02,Mid-market,2,2025-07-07,2025-07,2025
+100139,Atlas Foods GmbH,North America,Canada,Automotive,2020-04-05,Mid-market,2,2023-01-01,2023-01,2023
+100140,Apex Manufacturing LLC,Europe,Germany,Construction,2021-07-23,SMB,1,2023-08-19,2023-08,2023
+100141,Metro Wholesale Ltd,Latin America,Chile,Automotive,2020-01-09,Mid-market,2,2023-11-18,2023-11,2023
+100142,Atlas Wholesale S.A.,North America,Canada,Manufacturing,2023-08-10,SMB,1,2025-04-16,2025-04,2025
+100143,Apex Automotive S.A.,North America,United States,Technology,2022-06-27,Enterprise,3,2025-01-01,2025-01,2025
+100144,Summit Wholesale Holdings,Asia Pacific,Australia,Automotive,2023-11-22,SMB,1,2023-11-12,2023-11,2023
+100145,Dynamic Equipment GmbH,Latin America,Chile,Technology,2021-07-05,Mid-market,2,2023-07-27,2023-07,2023
+100146,United Technology Ltd,Europe,Sweden,Construction,2019-11-06,SMB,1,2025-01-11,2025-01,2025
+100147,Atlas Components S.A.,Middle East,Egypt,Manufacturing,2022-06-30,SMB,1,2023-08-02,2023-08,2023
+100148,Apex Industrial S.A.,Europe,Sweden,Manufacturing,2023-01-27,Mid-market,2,2024-02-07,2024-02,2024
+100149,Bright Industrial Group,North America,Canada,Healthcare,2022-12-19,SMB,1,2023-07-19,2023-07,2023
+100150,Evergreen Wholesale LLC,Europe,United Kingdom,Manufacturing,2019-04-26,Mid-market,2,2023-04-10,2023-04,2023
+100151,Nova Solutions Holdings,Asia Pacific,Australia,Distribution,2020-11-15,Mid-market,2,2025-03-20,2025-03,2025
+100152,Pioneer Supply S.A.,Europe,Belgium,Distribution,2024-07-19,Enterprise,3,2023-07-06,2023-07,2023
+100153,Core Materials GmbH,North America,Canada,Automotive,2022-07-22,Mid-market,2,2023-05-10,2023-05,2023
+100154,Nova Materials Holdings,Europe,Germany,Distribution,2020-10-05,Enterprise,3,2024-10-08,2024-10,2024
+100155,Global Solutions GmbH,Middle East,United Arab Emirates,Automotive,2020-12-09,SMB,1,2023-11-07,2023-11,2023
+100156,Bright Systems GmbH,Asia Pacific,New Zealand,Manufacturing,2024-03-24,Enterprise,3,2025-01-25,2025-01,2025
+100157,United Technology LLC,Europe,Belgium,Food & Beverage,2023-01-20,SMB,1,2024-08-03,2024-08,2024
+100158,Dynamic Industrial Group,North America,Canada,Technology,2024-10-21,SMB,1,2025-09-21,2025-09,2025
+100159,Blue Manufacturing Ltd,Europe,France,Food & Beverage,2019-06-10,SMB,1,2024-06-03,2024-06,2024
+100160,Atlas Medical LLC,Asia Pacific,New Zealand,Food & Beverage,2024-06-02,Mid-market,2,2023-05-14,2023-05,2023
+100161,United Technology Inc.,Asia Pacific,Japan,Healthcare,2019-02-27,Mid-market,2,2024-09-22,2024-09,2024
+100162,Summit Foods S.A.,Europe,Netherlands,Wholesale,2023-03-15,Mid-market,2,2023-03-20,2023-03,2023
+100163,Apex Solutions LLC,Middle East,Egypt,Manufacturing,2025-11-03,Enterprise,3,2023-03-03,2023-03,2023
+100164,Evergreen Automotive S.A.,Europe,Belgium,Technology,2020-03-15,Enterprise,3,2024-05-11,2024-05,2024
+100165,Metro Manufacturing B.V.,Europe,Sweden,Manufacturing,2023-01-26,SMB,1,2023-10-20,2023-10,2023
+100166,Dynamic Materials LLC,Europe,Germany,Construction,2020-07-12,SMB,1,2024-02-04,2024-02,2024
+100167,Metro Supply Inc.,Europe,Belgium,Distribution,2019-06-07,SMB,1,2023-08-24,2023-08,2023
+100168,Metro Manufacturing Ltd,Europe,United Kingdom,Construction,2022-12-05,SMB,1,2023-01-18,2023-01,2023
+100169,Core Automotive GmbH,North America,United States,Food & Beverage,2020-02-09,Mid-market,2,2023-04-13,2023-04,2023
+100170,Prime Wholesale Group,North America,Canada,Manufacturing,2020-10-06,SMB,1,2023-02-15,2023-02,2023
+100171,Nova Wholesale Group,Latin America,Chile,Wholesale,2020-07-27,Enterprise,3,2023-01-11,2023-01,2023
+100172,Metro Industrial S.A.,Latin America,Chile,Food & Beverage,2021-07-13,SMB,1,2023-10-25,2023-10,2023
+100173,Prime Manufacturing S.A.,Latin America,Mexico,Construction,2019-07-30,SMB,1,2023-01-08,2023-01,2023
+100174,Dynamic Systems LLC,Europe,Sweden,Construction,2022-08-05,SMB,1,2024-03-09,2024-03,2024
+100175,Atlas Systems B.V.,Middle East,United Arab Emirates,Wholesale,2023-04-03,Mid-market,2,2024-10-17,2024-10,2024
+100176,Dynamic Automotive Inc.,Latin America,Mexico,Wholesale,2025-04-20,Mid-market,2,2025-08-07,2025-08,2025
+100177,United Industrial GmbH,Europe,Germany,Construction,2022-01-03,SMB,1,2024-06-27,2024-06,2024
+100178,Atlas Foods Group,Asia Pacific,New Zealand,Manufacturing,2019-08-04,Mid-market,2,2025-01-05,2025-01,2025
+100179,Atlas Components Holdings,North America,Canada,Wholesale,2024-01-30,SMB,1,2023-11-29,2023-11,2023
+100180,United Technology Group,Asia Pacific,New Zealand,Automotive,2023-05-20,SMB,1,2025-02-10,2025-02,2025
+100181,Evergreen Industrial B.V.,Europe,Germany,Wholesale,2023-07-31,Mid-market,2,2023-08-03,2023-08,2023
+100182,Prime Industrial Group,Middle East,Egypt,Construction,2022-07-22,SMB,1,2025-07-01,2025-07,2025
+100183,Dynamic Solutions Group,Latin America,Chile,Distribution,2023-12-04,Enterprise,3,2024-01-11,2024-01,2024
+100184,United Distribution S.A.,Middle East,Egypt,Automotive,2022-07-11,Enterprise,3,2023-09-06,2023-09,2023
+100185,Global Wholesale Inc.,Europe,France,Wholesale,2021-01-13,SMB,1,2025-05-15,2025-05,2025
+100186,Prime Systems B.V.,Asia Pacific,New Zealand,Automotive,2024-08-16,SMB,1,2023-02-27,2023-02,2023
+100187,Blue Equipment Group,Middle East,Saudi Arabia,Distribution,2023-12-12,Mid-market,2,2025-07-07,2025-07,2025
+100188,Prime Manufacturing GmbH,Latin America,Brazil,Food & Beverage,2023-08-15,SMB,1,2023-09-09,2023-09,2023
+100189,Dynamic Wholesale S.A.,North America,United States,Manufacturing,2020-04-12,SMB,1,2023-09-05,2023-09,2023
+100190,Pioneer Materials Group,North America,United States,Wholesale,2023-09-05,Enterprise,3,2023-10-31,2023-10,2023
+100191,Prime Solutions Group,North America,Canada,Food & Beverage,2020-10-21,Mid-market,2,2024-08-08,2024-08,2024
+100192,Pioneer Equipment B.V.,Europe,Germany,Technology,2022-08-29,Mid-market,2,2023-07-11,2023-07,2023
+100193,Global Foods Inc.,Europe,United Kingdom,Distribution,2020-10-01,SMB,1,2024-10-12,2024-10,2024
+100194,Summit Industrial S.A.,Europe,Sweden,Wholesale,2023-07-31,Enterprise,3,2023-10-24,2023-10,2023
+100195,Dynamic Systems Inc.,North America,United States,Technology,2020-09-04,Mid-market,2,2025-09-08,2025-09,2025
+100196,Core Trading B.V.,North America,United States,Automotive,2019-01-25,SMB,1,2023-12-19,2023-12,2023
+100197,Summit Solutions Holdings,North America,Canada,Distribution,2021-06-26,Mid-market,2,2023-09-08,2023-09,2023
+100198,Vertex Materials Group,North America,Canada,Manufacturing,2019-10-23,Enterprise,3,2024-12-15,2024-12,2024
+100199,Evergreen Manufacturing S.A.,Middle East,United Arab Emirates,Automotive,2020-06-13,SMB,1,2023-02-27,2023-02,2023
+100200,Bright Components S.A.,North America,Canada,Unknown,2021-06-15,SMB,1,2023-03-08,2023-03,2023
+100201,Global Foods Ltd,North America,Canada,Wholesale,2020-11-16,SMB,1,2024-02-10,2024-02,2024
+100202,Summit Foods GmbH,Middle East,United Arab Emirates,Technology,2022-03-07,SMB,1,2024-02-20,2024-02,2024
+100203,Core Medical S.A.,Middle East,Saudi Arabia,Technology,2024-10-11,SMB,1,2024-09-18,2024-09,2024
+100204,Dynamic Systems Group,North America,Canada,Unknown,2022-09-15,Enterprise,3,2023-08-23,2023-08,2023
+100205,Prime Industrial B.V.,Asia Pacific,Singapore,Distribution,2021-07-17,Mid-market,2,2024-03-26,2024-03,2024
+100206,Core Systems S.A.,Europe,Belgium,Construction,2019-12-13,Mid-market,2,2023-03-05,2023-03,2023
+100207,Apex Manufacturing Inc.,Latin America,Brazil,Manufacturing,2023-08-02,Enterprise,3,2024-09-18,2024-09,2024
+100208,Dynamic Systems B.V.,North America,United States,Technology,2023-07-17,SMB,1,2025-09-22,2025-09,2025
+100209,Core Distribution B.V.,Europe,United Kingdom,Manufacturing,2022-04-17,Mid-market,2,2024-04-02,2024-04,2024
+100210,Vertex Components GmbH,Europe,Sweden,Distribution,2025-01-15,Mid-market,2,2024-09-23,2024-09,2024
+100211,Atlas Wholesale LLC,North America,United States,Distribution,2022-05-26,SMB,1,2024-08-08,2024-08,2024
+100212,Nova Distribution Ltd,Asia Pacific,Japan,Technology,2024-04-05,SMB,1,2025-06-22,2025-06,2025
+100213,Prime Manufacturing Group,Latin America,Mexico,Technology,2021-02-04,Mid-market,2,2024-07-29,2024-07,2024
+100214,Metro Systems S.A.,North America,Canada,Wholesale,2021-03-16,Enterprise,3,2024-03-19,2024-03,2024
+100215,Prime Trading B.V.,North America,Canada,Healthcare,2022-04-19,Mid-market,2,2025-06-29,2025-06,2025
+100216,Evergreen Wholesale Holdings,Latin America,Chile,Automotive,2024-09-12,SMB,1,2024-09-24,2024-09,2024
+100217,Bright Solutions Ltd,North America,United States,Distribution,2022-10-28,Mid-market,2,2023-12-01,2023-12,2023
+100218,Dynamic Medical B.V.,North America,United States,Technology,2020-03-20,SMB,1,2024-05-15,2024-05,2024
+100219,Pioneer Wholesale GmbH,Europe,United Kingdom,Distribution,2022-07-17,SMB,1,2023-09-15,2023-09,2023
+100220,Blue Medical S.A.,Europe,Belgium,Healthcare,2025-06-29,Mid-market,2,2024-03-30,2024-03,2024
+100221,Prime Industrial B.V.,Middle East,United Arab Emirates,Food & Beverage,2021-12-22,SMB,1,2025-08-02,2025-08,2025
+100222,Bright Equipment GmbH,Europe,Germany,Distribution,2019-03-22,SMB,1,2023-10-15,2023-10,2023
+100223,Dynamic Trading Inc.,Asia Pacific,Singapore,Wholesale,2019-10-23,SMB,1,2023-07-10,2023-07,2023
+100224,Summit Industrial Holdings,Europe,France,Technology,2019-08-10,Mid-market,2,2023-02-21,2023-02,2023
+100225,Summit Solutions Group,Asia Pacific,Australia,Wholesale,2019-05-15,Mid-market,2,2024-04-21,2024-04,2024
+100226,Vertex Medical Inc.,Europe,Germany,Technology,2019-04-20,Enterprise,3,2023-12-05,2023-12,2023
+100227,Pioneer Distribution S.A.,North America,United States,Wholesale,2024-09-03,SMB,1,2023-03-21,2023-03,2023
+100228,Prime Automotive Inc.,Middle East,Egypt,Healthcare,2024-02-04,Mid-market,2,2025-03-03,2025-03,2025
+100229,Dynamic Automotive B.V.,Asia Pacific,Japan,Technology,2021-01-11,SMB,1,2023-09-27,2023-09,2023
+100230,Metro Supply Ltd,Latin America,Mexico,Distribution,2022-07-07,Mid-market,2,2024-07-15,2024-07,2024
+100231,Bright Materials S.A.,Middle East,Saudi Arabia,Manufacturing,2019-10-18,SMB,1,2024-04-03,2024-04,2024
+100232,Evergreen Solutions Group,Europe,Netherlands,Wholesale,2023-01-05,Mid-market,2,2023-12-02,2023-12,2023
+100233,Summit Trading Group,Asia Pacific,New Zealand,Technology,2021-12-14,SMB,1,2023-10-10,2023-10,2023
+100234,Apex Equipment LLC,Europe,France,Automotive,2023-12-12,SMB,1,2024-09-27,2024-09,2024
+100235,United Industrial Group,North America,United States,Automotive,2020-05-09,Mid-market,2,2025-08-30,2025-08,2025
+100236,Dynamic Solutions S.A.,Europe,United Kingdom,Wholesale,2019-05-07,Mid-market,2,2023-08-27,2023-08,2023
+100237,Atlas Systems Inc.,Middle East,United Arab Emirates,Technology,2024-11-05,Enterprise,3,2024-01-18,2024-01,2024
+100238,United Wholesale LLC,Asia Pacific,Singapore,Manufacturing,2021-06-20,SMB,1,2023-07-01,2023-07,2023
+100239,Apex Industrial B.V.,Asia Pacific,Japan,Construction,2022-06-04,SMB,1,2023-05-26,2023-05,2023
+100240,Summit Industrial Inc.,Asia Pacific,Singapore,Automotive,2022-05-07,SMB,1,2023-04-14,2023-04,2023
+100241,Prime Components B.V.,Latin America,Mexico,Manufacturing,2024-02-15,Mid-market,2,2024-06-06,2024-06,2024
+100242,Blue Distribution GmbH,Europe,Netherlands,Automotive,2025-01-14,Enterprise,3,2023-07-09,2023-07,2023
+100243,Global Distribution Ltd,Europe,Sweden,Food & Beverage,2022-10-21,SMB,1,2023-02-13,2023-02,2023
+100244,Pioneer Solutions Group,Asia Pacific,Singapore,Distribution,2020-05-14,SMB,1,2023-12-21,2023-12,2023
+100245,United Trading Inc.,Europe,United Kingdom,Automotive,2020-11-22,SMB,1,2023-07-03,2023-07,2023
+100246,Metro Materials GmbH,Europe,Belgium,Automotive,2020-01-04,Enterprise,3,2023-01-09,2023-01,2023
+100247,Nova Automotive Ltd,Europe,Germany,Food & Beverage,2022-03-08,Mid-market,2,2023-07-16,2023-07,2023
+100248,Blue Components S.A.,Europe,France,Construction,2020-06-19,Enterprise,3,2024-08-14,2024-08,2024
+100249,Bright Trading GmbH,Asia Pacific,Singapore,Technology,2024-02-15,SMB,1,2023-03-22,2023-03,2023
+100250,Vertex Trading Group,Europe,Sweden,Distribution,2019-05-15,SMB,1,2025-01-07,2025-01,2025
+100251,United Materials GmbH,North America,United States,Manufacturing,2020-03-25,Mid-market,2,2023-06-23,2023-06,2023
+100252,United Equipment B.V.,Asia Pacific,Australia,Healthcare,2020-10-03,SMB,1,2023-03-16,2023-03,2023
+100253,United Components Inc.,Latin America,Brazil,Healthcare,2021-09-21,Mid-market,2,2024-08-29,2024-08,2024
+100254,Atlas Wholesale S.A.,Asia Pacific,Singapore,Construction,2024-06-14,SMB,1,2023-05-05,2023-05,2023
+100255,Atlas Materials Holdings,Latin America,Mexico,Distribution,2023-10-24,Enterprise,3,2025-03-03,2025-03,2025
+100256,United Industrial B.V.,North America,United States,Manufacturing,2019-04-06,Enterprise,3,2024-02-19,2024-02,2024
+100257,Blue Industrial Ltd,North America,Canada,Wholesale,2025-01-17,Mid-market,2,2025-07-17,2025-07,2025
+100258,Core Trading Group,Europe,United Kingdom,Automotive,2022-01-02,SMB,1,2025-06-12,2025-06,2025
+100259,Pioneer Manufacturing LLC,North America,United States,Healthcare,2019-04-29,SMB,1,2024-10-16,2024-10,2024
+100260,United Automotive B.V.,Latin America,Chile,Wholesale,2019-11-22,SMB,1,2024-07-08,2024-07,2024
+100261,Pioneer Equipment S.A.,Europe,Sweden,Distribution,2019-11-05,SMB,1,2023-03-19,2023-03,2023
+100262,Evergreen Foods LLC,Europe,United Kingdom,Distribution,2019-05-25,Mid-market,2,2024-02-22,2024-02,2024
+100263,Evergreen Solutions B.V.,North America,United States,Technology,2024-07-17,SMB,1,2025-09-01,2025-09,2025
+100264,Summit Systems Holdings,Europe,Germany,Construction,2023-12-30,Mid-market,2,2023-09-18,2023-09,2023
+100265,Summit Systems GmbH,Europe,Netherlands,Technology,2020-08-01,Mid-market,2,2023-12-08,2023-12,2023
+100266,Dynamic Industrial GmbH,Middle East,Saudi Arabia,Distribution,2022-11-21,SMB,1,2024-10-09,2024-10,2024
+100267,Global Supply Ltd,Latin America,Mexico,Distribution,2019-10-21,Mid-market,2,2024-02-05,2024-02,2024
+100268,Vertex Solutions Ltd,North America,Canada,Healthcare,2019-02-21,Mid-market,2,2024-02-26,2024-02,2024
+100269,Dynamic Systems S.A.,Latin America,Mexico,Automotive,2019-09-04,SMB,1,2024-03-16,2024-03,2024
+100270,Vertex Materials S.A.,North America,Canada,Food & Beverage,2024-07-08,Enterprise,3,2023-05-27,2023-05,2023
+100271,Apex Automotive Group,Latin America,Mexico,Healthcare,2022-09-10,SMB,1,2025-01-09,2025-01,2025
+100272,Dynamic Technology Ltd,Europe,France,Food & Beverage,2025-03-14,Mid-market,2,2023-06-18,2023-06,2023
+100273,Prime Technology Holdings,Asia Pacific,Singapore,Construction,2025-12-04,Mid-market,2,2023-08-29,2023-08,2023
+100274,Atlas Distribution B.V.,Europe,Netherlands,Food & Beverage,2024-08-29,Mid-market,2,2023-05-31,2023-05,2023
+100275,Nova Distribution B.V.,North America,United States,Automotive,2021-08-04,Enterprise,3,2024-04-07,2024-04,2024
+100276,Global Supply Inc.,Europe,Germany,Manufacturing,2022-10-02,SMB,1,2023-10-06,2023-10,2023
+100277,Metro Industrial Inc.,Latin America,Brazil,Technology,2019-10-17,Mid-market,2,2023-12-07,2023-12,2023
+100278,Vertex Systems GmbH,Asia Pacific,New Zealand,Construction,2022-02-14,Enterprise,3,2023-12-26,2023-12,2023
+100279,Summit Wholesale LLC,Europe,Germany,Food & Beverage,2019-09-16,Mid-market,2,2023-09-01,2023-09,2023
+100280,Atlas Components LLC,Middle East,United Arab Emirates,Healthcare,2021-03-12,Mid-market,2,2024-10-15,2024-10,2024
+100281,Pioneer Wholesale Inc.,Asia Pacific,Japan,Food & Beverage,2020-10-04,Mid-market,2,2023-12-13,2023-12,2023
+100282,Atlas Equipment GmbH,Europe,Netherlands,Technology,2022-08-15,Enterprise,3,2025-01-10,2025-01,2025
+100283,Core Distribution B.V.,Middle East,Egypt,Construction,2024-01-12,Mid-market,2,2024-09-23,2024-09,2024
+100284,Prime Wholesale S.A.,North America,United States,Manufacturing,2019-01-31,Mid-market,2,2023-03-07,2023-03,2023
+100285,Apex Components Group,Europe,France,Technology,2019-08-22,SMB,1,2023-02-05,2023-02,2023
+100286,Dynamic Solutions S.A.,North America,United States,Technology,2021-01-09,SMB,1,2024-02-16,2024-02,2024
+100287,Metro Distribution Group,North America,United States,Distribution,2021-11-11,SMB,1,2023-08-23,2023-08,2023
+100288,Blue Trading Group,North America,Canada,Automotive,2019-08-28,SMB,1,2024-09-06,2024-09,2024
+100289,Summit Supply B.V.,North America,Canada,Technology,2023-12-31,SMB,1,2024-04-03,2024-04,2024
+100290,Vertex Foods B.V.,North America,Canada,Food & Beverage,2022-07-10,SMB,1,2025-01-18,2025-01,2025
+100291,Evergreen Industrial Ltd,North America,Canada,Healthcare,2024-06-13,Enterprise,3,2024-06-08,2024-06,2024
+100292,Dynamic Materials Ltd,Europe,United Kingdom,Distribution,2022-04-26,Mid-market,2,2023-04-01,2023-04,2023
+100293,Apex Solutions Inc.,Asia Pacific,Australia,Wholesale,2020-11-10,Enterprise,3,2023-12-10,2023-12,2023
+100294,Nova Foods LLC,Asia Pacific,Singapore,Construction,2022-09-29,Enterprise,3,2024-07-08,2024-07,2024
+100295,Apex Trading LLC,North America,Canada,Technology,2023-09-22,SMB,1,2023-04-04,2023-04,2023
+100296,United Technology B.V.,North America,United States,Healthcare,2020-10-02,SMB,1,2023-03-03,2023-03,2023
+100297,Vertex Trading Holdings,Asia Pacific,Japan,Healthcare,2021-09-01,Mid-market,2,2023-04-20,2023-04,2023
+100298,Evergreen Equipment Ltd,Europe,Belgium,Technology,2022-08-05,Mid-market,2,2023-09-05,2023-09,2023
+100299,Evergreen Solutions LLC,Middle East,Egypt,Food & Beverage,2020-12-13,Mid-market,2,2023-07-23,2023-07,2023
+100300,Nova Medical S.A.,Middle East,Saudi Arabia,Healthcare,2023-09-20,Mid-market,2,2025-07-23,2025-07,2025

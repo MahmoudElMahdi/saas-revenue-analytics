@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Customer","Dim_Product","Fact_MRR_Movements","Fact_MRR_Monthly_Snapshot","Fact_Projects","RR_Measures","Customers_Measures","Project_Measures","OutputFolderPath"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_60fe0e7c-4f1a-4bc0-825b-918df9b69d11
+ref table DimDate
+ref table LocalDateTable_ca27b3e0-7870-454f-b1c3-da75bf8a612d
+ref table RR_Measures
+ref table Customers_Measures
+ref table Active-Total-Customers
+ref table Project_Measures
+ref table Segmentation
+ref table 'ProjectType & Region'
+ref table Dim_Customer
+ref table Dim_Product
+ref table Fact_MRR_Movements
+ref table Fact_MRR_Monthly_Snapshot
+ref table Fact_Projects
+
+ref cultureInfo en-US
+

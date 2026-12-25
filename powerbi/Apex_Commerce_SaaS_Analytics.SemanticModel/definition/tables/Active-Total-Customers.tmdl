@@ -1,0 +1,49 @@
+table Active-Total-Customers
+	lineageTag: e51166f9-8398-4136-8794-dcd5db6175b2
+
+	column Parameter
+		lineageTag: 75001c4e-81c8-4776-befc-45a3260e9ca5
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: c6f1860e-5ddd-4e52-81e3-2c723a5a54c0
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: aba065f3-ab35-40bc-8cd3-46a8b3fcb0d8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Active-Total-Customers = calculated
+		mode: import
+		source =
+				{
+				    ("Active Customers", NAMEOF('Customers_Measures'[Active Customers]), 0),
+				    ("Total Customers", NAMEOF('Customers_Measures'[Total Customers]), 1),
+				    ("Total ARR", NAMEOF('RR_Measures'[Total ARR]), 2)
+				}
+
+	annotation PBI_Id = 277c4fa144704725bcfdef0fbcc82b0b
+

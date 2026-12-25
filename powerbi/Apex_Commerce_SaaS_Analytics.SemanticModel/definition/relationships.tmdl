@@ -1,0 +1,42 @@
+relationship 93f917e7-ce22-4f33-ba66-6f71d608ddb3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_ca27b3e0-7870-454f-b1c3-da75bf8a612d.Date
+
+relationship 10fd66e8-7a26-4620-8930-714d4dccef64
+	fromColumn: Fact_MRR_Movements.Customer_Key
+	toColumn: Dim_Customer.Customer_Key
+
+relationship 71e8263b-3be2-4d56-b891-e1ed8c3c79fa
+	fromColumn: Fact_MRR_Movements.Product_Key
+	toColumn: Dim_Product.Product_Key
+
+relationship b563c945-c229-4bfb-8d8d-7d5e55ee3f4c
+	fromColumn: Fact_MRR_Movements.Date
+	toColumn: DimDate.Date
+
+relationship 744cc755-8f8c-4cb0-9a8f-92dadb9c99fd
+	fromColumn: Fact_MRR_Monthly_Snapshot.Customer_Key
+	toColumn: Dim_Customer.Customer_Key
+
+relationship 6344e33a-9ef5-4d2a-9e04-8c68029e15cd
+	fromColumn: Fact_MRR_Monthly_Snapshot.Product_Key
+	toColumn: Dim_Product.Product_Key
+
+relationship 8a7a507f-834b-4b36-bc29-e4957a54e36b
+	fromColumn: Fact_MRR_Monthly_Snapshot.Snapshot_Date
+	toColumn: DimDate.Date
+
+relationship 46c9dd84-8f63-4aff-bdf1-87812bae1961
+	fromColumn: Fact_Projects.Customer_Key
+	toColumn: Dim_Customer.Customer_Key
+
+relationship 23166c78-fe48-490d-bc7d-da7a3b86c3ec
+	fromColumn: Fact_Projects.Start_Date
+	toColumn: DimDate.Date
+
+relationship 45594fdc-9a1c-4dae-988b-8b35a8560fbb
+	isActive: false
+	fromColumn: Fact_Projects.End_Date
+	toColumn: DimDate.Date
+

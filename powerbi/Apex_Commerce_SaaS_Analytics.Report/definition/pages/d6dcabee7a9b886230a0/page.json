@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d6dcabee7a9b886230a0",
+  "displayName": "Executive",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "b66d6031802acca6f9ae",
+    "type": "Default",
+    "parameters": []
+  },
+  "visualInteractions": [
+    {
+      "source": "ec69a88923808277b253",
+      "target": "c8295d55b25f614f7512",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ec69a88923808277b253",
+      "target": "a0404c04150a042ad8e0",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -2,237 +2,91 @@
 
 This document records every judgment call made while preparing the data,
 the exact evidence behind it, and what remains open — organized by
-source table. Figures below are taken directly from the final
-`prepare_data.ipynb` run (and, where noted, independently re-verified
-against the raw source files) — see `transformation_summary.md` for the
-step-by-step pipeline these came from.
+source table and dimensional model layer. Figures below are taken directly
+from the final `code/prepare_data.ipynb` execution.
 
 ---
 
-## customers.csv (330 raw rows → 300 clean rows)
+## Format-Aware Date Parsing (`parse_mixed_dates()`)
 
-**Identifier formatting.** `Customer_ID` appeared with leading/trailing
-whitespace, a leading `"C"` prefix, and floating-point-string artifacts
-(e.g. `100067.0`). Fixed by stripping whitespace, stripping a leading
-`"C"`, then coercing to integer.
+Mixed-format date strings appeared across all four source tables (`YYYY-MM-DD` ISO strings alongside `DD/MM/YYYY` and, in `customers.csv`, `MM/DD/YYYY` slash strings).
 
-**Duplicate records — verified, not assumed.** Normalizing `Customer_ID`
-revealed **30 duplicate ID pairs (60 rows)** that were not visible in
-the raw formatting. *(Note: the notebook's own inline comment at this
-step says "15 duplicated pairs" — that figure is incorrect; the actual
-count, confirmed by re-running the same logic against the raw file
-independently, is 30 pairs / 60 rows. Worth correcting in the notebook
-in production.)*
+* **Pitfall avoided:** Using `pd.to_datetime(..., format='mixed', dayfirst=True)` in pandas causes `YYYY-MM-DD` ISO strings with `day <= 12` (such as `2025-11-01` or `2025-12-01`) to be misparsed as `YYYY-DD-MM` (`2025-01-11`, `2025-01-12`). In our earlier audit, this caused 27 inverted subscription end dates, 146 inverted project end dates, 93 `Start_Date` vs. `Change_Date` mismatches, and an artificial January 2025 event spike (`223` events vs. `42` actual).
+* **Resolution:** Implemented `parse_mixed_dates()`, which explicitly parses `YYYY-MM-DD` strings with `format='%Y-%m-%d'` and slash strings with `format='%d/%m/%Y'` (falling back to `format='%m/%d/%Y'` only when day > 12 in `customers.csv`). After applying this fix, **0** inverted dates and **0** `Start_Date != Change_Date` mismatches remain across all tables.
 
-Before merging, every pair's `Customer_Name` was compared:
-- **27 of 30 pairs** had identical names — merged with no further
-  checks.
-- **3 of 30 pairs** differed only by legal-entity suffix: `"Vertex
-  Industrial BV"` vs. `"Vertex Industrial B.V."` (ID 100080); `"Apex
-  Manufacturing"` vs. `"Apex Manufacturing LLC"` (ID 100140); `"Atlas
-  Components"` vs. `"Atlas Components S.A."` (ID 100147). `Country` and
-  `Region` were additionally checked and matched for these three,
-  supporting that they are the same customer recorded inconsistently
-  across source systems, not a genuine ID collision.
+---
 
-**Merge rule:** for each duplicate group, kept the row with a populated
-`Region` first, then the row with the longer `Customer_Name` as a
-tiebreaker (`groupby('Customer_ID').first()` after sorting).
+## customers.csv (330 raw rows → 300 clean rows → `Dim_Customer`)
 
-**flagged but not resolved in the notebook:** after
-deduplicating by `Customer_ID`, a *separate* check
-(`customers.duplicated(subset=['Customer_Name'])`) found **17 customer
-names shared across genuinely different `Customer_ID` values (35
-rows total)** — e.g. `"Atlas Wholesale S.A."` appears as both ID 100254
-(Singapore) and ID 100142 (Canada); `"Metro Manufacturing B.V."`
-appears under three different IDs across three different countries.
+**Identifier formatting.** `Customer_ID` appeared with leading/trailing whitespace, a leading `"C"` prefix, and floating-point artifacts (e.g. `100067.0`). Fixed via shared `clean_customer_id()`.
 
-**Missing values:**
-- `Region` (32 rows missing): imputed using the most common `Region`
-  for the customer's `Country` (mode by country).
-- `Industry` (5 rows missing, unresolvable from any other record):
-  filled as `"Unknown"`.
+**Duplicate records — verified, not assumed.** Normalizing `Customer_ID` revealed **30 duplicate ID pairs (60 rows)** that were not visible in raw formatting:
+- **27 of 30 pairs** had identical names.
+- **3 of 30 pairs** differed only by legal-entity suffix (`Vertex Industrial BV` vs. `Vertex Industrial B.V.`; `Apex Manufacturing` vs. `Apex Manufacturing LLC`; `Atlas Components` vs. `Atlas Components S.A.`), with matching `Country` and `Region`.
+- **Merge rule:** Retained the row with a populated `Region` first, then the longest `Customer_Name` as tiebreaker.
 
-**Data types:** `Region`, `Country`, `Industry` converted to
-categorical dtype. `Segment` converted to an **ordered** categorical
-(`SMB` → `Mid-market` → `Enterprise`) so segment comparisons sort
-correctly everywhere downstream.
+**Flagged shared names across distinct IDs:** 17 customer names appear across 35 rows with genuinely different `Customer_ID` values and countries (e.g., `"Atlas Wholesale S.A."` in Singapore and Canada). Kept separate as distinct customer entities.
+
+**Missing values & enrichment:**
+- `Region` (32 rows missing): imputed using mode by `Country`.
+- `Industry` (5 rows missing): imputed as `"Unknown"`.
+- `Dim_Customer` enrichment: added `First_Subscription_Date`, `Cohort_Month`, `Cohort_Year`, and physical `Segment_Sort` (`SMB` = `1`, `Mid-market` = `2`, `Enterprise` = `3`) so Power BI sorts `Segment` cleanly without a DAX calculated-column circular dependency.
 
 ---
 
 ## subscriptions.csv (510 raw rows → 498 clean rows)
 
-**Identifier formatting.** Same `Customer_ID` cleaning approach as
-`customers.csv`, reused for consistency.
+**Categorical labels.** Standardized `Status` (`Active`: 411, `Churned`: 55, `Cancelled`: 32), `Billing_Frequency` (`Monthly`: 256, `Annual`: 242), and `Product_Family` (`Add-On`: 136, `Apex Commerce Cloud`: 135, `Support Plus`: 115, `Integration`: 112) to Title Case.
 
-**Categorical labels.** `Status`, `Billing_Frequency`, `Product_Family`
-had inconsistent casing/whitespace. Standardized to Title Case.
-Resulting distributions (post-clean): `Status` — Active 411, Churned
-55, Cancelled 32; `Billing_Frequency` — Monthly 256, Annual 242;
-`Product_Family` — Add-On 136, Apex Commerce Cloud 135, Support Plus
-115, Integration 112.
+**Duplicate rows (12 pairs / 24 rows).** Verified 100% identical across every column before dropping.
 
-**Date parsing.** `Start_Date` / `End_Date` parsed with `format='mixed'`
-and `dayfirst=True` (European convention assumption — see the open note
-under subscription_changes.csv below). `Start_Date` parsed with zero
-nulls introduced. `End_Date` nulls are retained as `NaT` — these
-represent still-active subscriptions and are expected, not a data
-error.
-
-**Duplicate rows (12 pairs / 24 rows).** Verified **100% identical
-across every column**, not just the ID, before dropping — confirmed
-programmatically by comparing `duplicated(subset=['Subscription_ID'])`
-against `duplicated()` (no subset) and finding the same count both
-ways.
-
-**Referential integrity.** Every `Customer_ID` confirmed to exist in
-the cleaned customers table — no orphans.
-
-**Quality gates enforced before export:** no duplicate/null
-`Subscription_ID`; no null `Customer_ID`; no null `Start_Date`; no
-negative `Initial_MRR_EUR`; `Status` restricted to
-{Active, Cancelled, Churned}; `Billing_Frequency` restricted to
-{Annual, Monthly}.
+**Date & status integrity gates (all passed with 0 violations):**
+- Zero `End_Date < Start_Date`.
+- Zero `Active` subscriptions with a non-null `End_Date`.
+- Zero `Churned`/`Cancelled` subscriptions with a null `End_Date`.
 
 ---
 
-## subscription_changes.csv (1,293 raw rows → 1,263 clean rows)
+## subscription_changes.csv (1,293 raw rows → 1,263 clean rows → `Fact_MRR_Movements` & `Fact_MRR_Monthly_Snapshot`)
 
-**Change_Type standardization.** 383 rows had leading/trailing
-whitespace; casing was inconsistent (`new`/`NEW`/`New`,
-`Expansion`/`expansion`, etc.). Standardized to Title Case, yielding:
-New 506, Expansion 474, Contraction 224, Churn 57, Cancellation 32
-(1,293 total, pre-merge).
+**Change_Type standardization & Churn/Cancellation merge.** Merged `Cancellation` (32 rows) into `Churn` (57 rows → **89 pre-dedup / 87 clean Churn rows**) after confirming both share identical `Reason` values and zero out subscription MRR identically. Canonical `Change_Type` values: `New` (498), `Expansion` (460), `Contraction` (218), `Churn` (87).
 
-**Merging "Churn" and "Cancellation" into one category.** Investigated
-before deciding, not assumed:
-- Grouped `Reason` by `Change_Type` and found **`Churn` and
-  `Cancellation` share the exact same four reasons** (Moved Platform,
-  Non-Renewal, Customer Cancellation, Unknown) — no reason is unique to
-  either label.
-- Manually traced sample subscriptions with a `Cancellation` event
-  (e.g. `SUB-00014`, `SUB-00045`, `SUB-00050`) and confirmed the event
-  reduces that subscription's MRR to zero, identically to how `Churn`
-  events behave.
+**Duplicate rows (25 pairs / 50 rows).** Verified 100% identical across all columns (`50 = 50`) before dropping.
 
-**Decision:** merged `Cancellation` into `Churn`. Reasoning recorded in
-the notebook: *"'Cancellation' and 'Churn' represent the exact same
-financial event (MRR drops to zero for identical reasons). We merge
-them to avoid underreporting Churn in Power BI."* Post-merge, `Churn` =
-89 rows (57 + 32). The four canonical categories used throughout the
-analysis and Power BI model are: **New, Expansion, Contraction, Churn**.
+**Orphan records (5 rows).** Excluded 5 `SUB-UNKNOWN-*` rows (`Reason = "Source-System Mismatch"`, totaling **€2,250.00 MRR**) from `changes_clean` while keeping `orphan_changes` in memory for auditability.
 
-**Date parsing.** `Change_Date` parsed the same way as the other two
-tables (`format='mixed'`, `dayfirst=True`).
+**Granular MRR & Date Reconciliation (0.00% variance):**
+- Portfolio `Initial_MRR_EUR` vs. `New` movements: **€1,813,250.00** on both sides (`€0.00` variance).
+- Row-by-row contract audit: all **498 subscriptions** match both their initial `New` MRR amount and `Start_Date` (`0` discrepancies).
 
-**Duplicate rows (25 pairs / 50 rows).** Verified 100% identical across
-all columns before dropping (`duplicated(keep=False)` count matched
-`duplicated(subset=['Change_ID'])` count exactly: 50 = 50).
+**Contract Lifecycle vs. Static Status Edge Cases:**
+- **4 `'Active'` contracts at `<= €0` MRR:** Three subscriptions (`SUB-00309`, `SUB-00366`, `SUB-00147`) contracted down to **€0.00**, and one (`SUB-00362`) contracted to **-€100.00** (`2025-03`) despite still carrying `Status = "Active"` in `subscriptions.csv`.
+- **Zero-to-positive reactivation (`SUB-00161`):** Contracted to `€0.00` in `2024-09` (`500 -> -400 -> -100`) and expanded `+€250` in `2025-03`.
+- **Resolution:** Built `Fact_MRR_Monthly_Snapshot` continuously from each contract's inception through `2025-12`, computing `Is_Active_Subscription = (Ending_MRR > 0)` dynamically. This reconciles cutoff active customers at **265** and active subscriptions at **407** (vs. 411 labeled `Active` in the contract master).
 
-**Orphan records (5 rows).** Rows referencing `Subscription_ID` values
-with a literal `SUB-UNKNOWN-*` pattern that don't exist in the cleaned
-subscriptions table (`CHG-ORPHAN-1` through `-5`, all with `Reason =
-"Source-System Mismatch"`). These were excluded from `changes_clean`
-and their impact quantified separately: **5 orphan events totaling
-€2,250.00 in MRR**, rather than silently dropped without a trace.
-
-**MRR reconciliation — result: perfect match, no discrepancy found.**
-Compared total `Initial_MRR_EUR` from `subscriptions.csv` against the
-total of all `New` `MRR_Change_EUR` events in `changes_clean`:
-
-| Source | Total |
-|---|---|
-| `subscriptions.Initial_MRR_EUR` (sum) | €1,813,250.00 |
-| `changes_clean`, `Change_Type = "New"` (sum) | €1,813,250.00 |
-| **Variance** | **€0.00 — exact match** |
-
-This confirms the two tables agree at the portfolio level for new
-contract value, despite the Churn/Cancellation labeling inconsistency
-found above — the labeling issue was cosmetic (data entry), not a sign
-of a deeper reconciliation problem between the two source tables.
-
-**⚠️ Open issue, not caught by this notebook — found later during Power
-BI dashboard review.** `Change_Date` event counts are consistent
-through **October 2025** (33 events, in line with the ~35–50/month
-trailing average), then drop sharply in **November 2025 (18 events)**
-and **December 2025 (6 events)**. This tapering pattern, isolated to
-the final two months, is consistent with a data-recording lag near the
-extraction cutoff rather than a genuine business slowdown. It was not
-flagged by any automated check in this notebook (there is no
-month-over-month volume-consistency assertion) — it only surfaced when
-trend charts were built in Power BI and the last two data points looked
-anomalous. **Decision:** rather than filtering these months out of the
-model, they were left visible on the dashboards with an explicit
-on-page annotation, since silently excluding them would hide a genuine
-data-quality signal Finance should be aware of. Anyone reading ARR/MRR
-trend charts for Nov–Dec 2025 should treat those two months as
-unreliable. *(Worth adding an automated check for this pattern to the
-notebook for future data refreshes.)*
-
-**Day-first date assumption (applies to all three date-bearing
-tables).** All mixed-format dates in `subscriptions.csv`,
-`subscription_changes.csv`, and `projects.csv` were parsed assuming a
-**day-first (European) convention**. This is an assumption, not a
-certainty — if the true source convention is month-first (US), dates
-where day ≤ 12 could be silently mis-parsed. Should be confirmed with
-the data owner if day-level precision ever matters for a specific
-analysis.
+**Trailing recording lag (November–December 2025).** Event volume drops from ~35–50/month through October 2025 (`33` events) to **18** in November 2025 and **6** in December 2025. Kept visible and annotated on dashboards as an extraction cutoff lag rather than silently filtered out.
 
 ---
 
-## projects.csv (1,215 raw rows → 1,200 clean rows)
+## projects.csv (1,215 raw rows → 1,200 clean rows → `Fact_Projects`)
 
-**Identifier formatting.** Same `Customer_ID` cleaning approach as
-`customers.csv`, reused for consistency.
+**Status standardization & Region imputation.** Collapsed 12 casing variants into `{Completed: 997, In Progress: 110, On Hold: 52, Cancelled: 41}`. Imputed 49 missing `Region` values via `Customer_ID` lookup, then stripped `Region` from `Fact_Projects` so `Dim_Customer[Region]` acts as the single conformed geography dimension.
 
-**Status standardization.** **12 casing variants across 4 underlying
-statuses** were found (`Completed`/`completed`/`COMPLETED`, `In
-Progress`/`IN PROGRESS`/`in progress`, `On Hold`/`on hold`/`ON HOLD`,
-`Cancelled`/`cancelled`/`CANCELLED`). Standardized to Title Case,
-collapsing all 12 variants into the 4 clean values.
+**Duplicate rows (15 pairs / 30 rows).** Verified 100% identical across all columns before dropping.
 
-**Missing Region (49 rows).** Imputed from the customer's own `Region`
-in the cleaned customers table, via `Customer_ID` lookup.
-
-**Duplicate rows (15 pairs / 30 rows).** Verified 100% identical across
-all columns before dropping.
-
-**Validation checks enforced before export:** every `Customer_ID`
-exists in the cleaned customers table (no orphans); `Status` restricted
-to {Completed, In Progress, On Hold, Cancelled}; no null `Start_Date`;
-no negative `Revenue_EUR` or `Hours`.
-
-**Revenue recognition date (implemented in Power BI, decided here).**
-Two dates exist per project: `Start_Date` (work began) and `End_Date`
-(work completed, `NaT` for projects still in progress). These were
-deliberately given different roles downstream: revenue is anchored to
-`End_Date` (when value is realized — using `Start_Date` would show a
-multi-month project's entire revenue in the month it began), while
-`Hours` and `Project Count` remain anchored to `Start_Date` (delivery
-activity/workload, a different and equally valid question). Side
-effect: projects still `Status = "In Progress"` have no `End_Date` yet,
-so their revenue isn't recognized until completion — this structurally
-understates recognized revenue in the most recent month(s), which is
-called out wherever "Latest Recognized Revenue" is shown in the model.
-See `transformation_summary.md` for the `USERELATIONSHIP` implementation.
+**Dates & Revenue recognition.** Zero nulls (`0 NaT`) in `End_Date`; `In Progress` projects carry scheduled completion dates into `2026-01` – `2026-05`, and **0** projects have `End_Date < Start_Date`. `Start_Date` anchors delivery effort (`Total Hours`, `Total Projects`) while `End_Date` anchors `Recognized Services Revenue` via `USERELATIONSHIP`.
 
 ---
 
-## Cross-table validation (all four tables)
+## Cross-table & Star Schema Reconciliation
 
-**Referential integrity — all passed:** every `Customer_ID` in
-`subscriptions_clean` and `projects_clean` exists in `customers_clean`;
-every `Subscription_ID` in `changes_clean` exists in
-`subscriptions_clean`.
+| Table | Raw / Input | Output Rows | Dropped / Notes |
+|---|---|---|---|
+| `customers` → `Dim_Customer` | 330 | 300 | 30 duplicate ID pairs merged |
+| `subscriptions` | 510 | 498 | 12 exact-duplicate pairs dropped (feeds movements & snapshot) |
+| `subscription_changes` → `Fact_MRR_Movements` | 1,293 | 1,263 | 25 exact-duplicate pairs + 5 orphan rows excluded |
+| `Fact_MRR_Monthly_Snapshot` | — | 9,985 | Subscription-month EOM snapshots (`2023-01` – `2025-12`) |
+| `projects` → `Fact_Projects` | 1,215 | 1,200 | 15 exact-duplicate pairs dropped; redundant `Region` removed |
+| `Dim_Product` | — | 4 | Conformed product catalog (`Product_Key` 1–4) |
 
-**Row count reconciliation:**
-
-| Table | Raw Rows | Clean Rows | Dropped | Reason |
-|---|---|---|---|---|
-| customers | 330 | 300 | 30 | duplicate `Customer_ID` (30 pairs, post-normalization) |
-| subscriptions | 510 | 498 | 12 | exact-duplicate rows (12 pairs) |
-| subscription_changes | 1,293 | 1,263 | 30 | 25 exact-duplicate pairs + 5 orphan `Subscription_ID` rows |
-| projects | 1,215 | 1,200 | 15 | exact-duplicate rows (15 pairs) |
-
-Every dropped row is accounted for by one of the two reasons above —
-nothing was dropped without a documented cause.
+- **ARR Reconciliation:** Net ARR from `Fact_MRR_Movements` (**€19,595,400.00**) equals `2025-12` `Ending_ARR` from `Fact_MRR_Monthly_Snapshot` (**€19,595,400.00**) with **€0.00 variance**.

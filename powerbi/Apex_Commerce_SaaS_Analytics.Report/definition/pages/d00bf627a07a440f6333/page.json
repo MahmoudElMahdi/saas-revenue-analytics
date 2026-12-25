@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d00bf627a07a440f6333",
+  "displayName": "Rev Metrics",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "89b98988709bbcd4a26b",
+      "target": "888622ca599d22015f30",
+      "type": "NoFilter"
+    },
+    {
+      "source": "89b98988709bbcd4a26b",
+      "target": "4cf94f373cecbc452e65",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+table DimDate
+	lineageTag: 0d19afe3-c42c-415a-99fc-af837685053c
+
+	column Date
+		formatString: General Date
+		lineageTag: 3c0d7162-a359-4a21-8e37-0dadcfe857f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+		sortByColumn: 'Year Month Sort'
+
+		variation Variation
+			isDefault
+			relationship: 93f917e7-ce22-4f33-ba66-6f71d608ddb3
+			defaultHierarchy: LocalDateTable_ca27b3e0-7870-454f-b1c3-da75bf8a612d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 4ba9e00a-eee9-427d-b41f-304f9678f5de
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: cd467f53-5b85-418a-947e-6dd2357495fb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: 9f842d8a-a4a9-45c0-af5c-59befe4f8312
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: 2d9debd0-4ece-4929-8dc9-ae080226b0ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort'
+		formatString: 0
+		lineageTag: d341b753-94a0-4c0a-a5ff-62f036331e66
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 98e1a708-1601-4b70-a723-44c1e165388b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDARAUTO(),
+				    "Year", YEAR ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month Name", FORMAT ( [Date], "MMM" ),
+				    "Year Month", FORMAT ( [Date], "YYYY-MM" ),
+				    "Year Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Quarter", "Q" & FORMAT ( [Date], "Q" ) & " " & YEAR ( [Date] )
+				)
+
+	annotation PBI_Id = bfaa70c3daf74f8589f3957e88119535
+

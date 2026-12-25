@@ -1,0 +1,369 @@
+table RR_Measures
+	lineageTag: 149ee1ca-883a-400b-88dd-5168fae9bdbe
+
+	measure 'MRR Change' = SUM(Fact_MRR_Movements[MRR_Amount_EUR])
+		formatString: 0
+		lineageTag: 038cfa09-9075-435a-8c4b-25a7146a11ad
+
+	measure 'ARR Change' = SUM(Fact_MRR_Movements[ARR_Amount_EUR])
+		formatString: 0
+		lineageTag: 12a0c9ee-3e8d-4cdf-a594-a94cec9df1d9
+
+	measure 'New ARR' = CALCULATE([ARR Change], Fact_MRR_Movements[Change_Type] = "New")
+		formatString: 0
+		lineageTag: eb41a69a-7649-4c18-943a-da64b522e1ac
+
+	measure 'Expansion ARR' = CALCULATE([ARR Change], Fact_MRR_Movements[Change_Type] = "Expansion")
+		formatString: 0
+		lineageTag: 352c6889-bc33-4f87-bc83-97e356c1d98e
+
+	measure 'Contraction ARR' = CALCULATE([ARR Change], Fact_MRR_Movements[Change_Type] = "Contraction")
+		formatString: 0
+		lineageTag: 90aba53b-5f75-4541-ac7d-730b50d4d4fe
+
+	measure 'Churn ARR' = CALCULATE([ARR Change], Fact_MRR_Movements[Change_Type] = "Churn")
+		formatString: 0
+		lineageTag: 02a2fa38-765f-4829-b73c-384beb2db391
+
+	measure 'Total ARR' =
+			
+			VAR LastSnapDate = MAX(Fact_MRR_Monthly_Snapshot[Snapshot_Date])
+			RETURN
+			IF(
+			    ISBLANK(LastSnapDate),
+			    BLANK(),
+			    CALCULATE(
+			        SUM(Fact_MRR_Monthly_Snapshot[Ending_ARR]),
+			        Fact_MRR_Monthly_Snapshot[Snapshot_Date] = LastSnapDate
+			    )
+			)
+		formatString: 0
+		lineageTag: db342904-aa9a-4783-9ca7-d62920e454e4
+
+	measure 'Starting ARR' =
+			
+			VAR LastSnapDate = CALCULATE( MAX(Fact_MRR_Monthly_Snapshot[Snapshot_Date]), REMOVEFILTERS() )
+			VAR CurrentDate = MIN('DimDate'[Date])
+			RETURN
+			IF(
+			    CurrentDate > LastSnapDate,
+			    BLANK(),
+			    CALCULATE(
+			        [Total ARR],
+			        DATEADD('DimDate'[Date], -1, MONTH)
+			    )
+			)
+		formatString: 0
+		lineageTag: 9e30c635-eca1-4aa3-ae36-f450bd8b8b5d
+
+	measure GRR =
+			DIVIDE(
+			    [Starting ARR] + [Contraction ARR] + [Churn ARR],
+			    [Starting ARR]
+			     )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5536cc94-700e-4d37-a1df-3fdd1c3f1faa
+
+	measure NRR =
+			DIVIDE(
+			    [Starting ARR] + [Contraction ARR] + [Churn ARR] + [Expansion ARR],
+			    [Starting ARR]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5d27721c-849e-4a90-9190-b96276691a55
+
+	measure 'Latest NRR' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), NOT ISBLANK([NRR]))
+			    )
+			RETURN
+			CALCULATE(
+			    [NRR],
+			    'DimDate'[Year Month] = LastValidMonth
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c518aac3-f97a-47bc-9234-7ac2b36c3cf9
+
+	measure 'New + Expansion ARR' = [New ARR] + [Expansion ARR]
+		formatString: 0
+		lineageTag: 161c5c77-9f92-4ea8-9828-c6fed34a2977
+
+	measure 'ARR MoM %' = ```
+			
+			-- Last actuall month that have a value
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), NOT ISBLANK([Total ARR]))
+			    )
+			VAR CurrentARR = CALCULATE([Total ARR], 'DimDate'[Year Month] = LastValidMonth)
+			
+			-- Previous month
+			VAR PrevValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([Total ARR]))
+			    )
+			VAR PrevARR = CALCULATE([Total ARR], 'DimDate'[Year Month] = PrevValidMonth)
+			
+			-- Difference ratio
+			RETURN 
+			DIVIDE(CurrentARR - PrevARR, PrevARR)
+			```
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 49c464db-55c8-46cd-96ac-038b9aa36e20
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'ARR YoY %' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]), 
+			        FILTER(ALL('DimDate'), NOT ISBLANK([Total ARR]))
+			    )
+			VAR CurrentVal = CALCULATE([Total ARR], 'DimDate'[Year Month] = LastValidMonth)
+			
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([Total ARR], 'DimDate'[Year Month] = PrevYearMonth)
+			
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+			```
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 66f6a750-f5e7-4350-b553-811576c22cb9
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Active Customers MoM %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Active Customers])))
+			VAR CurrentVal = CALCULATE([Active Customers], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([Active Customers])))
+			VAR PrevVal = CALCULATE([Active Customers], 'DimDate'[Year Month] = PrevValidMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 1aafb9a5-952d-48b6-8338-17a8d8c66358
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Active Customers YoY %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Active Customers])))
+			VAR CurrentVal = CALCULATE([Active Customers], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([Active Customers], 'DimDate'[Year Month] = PrevYearMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 3c51636c-487f-46ab-99d1-9431e13367eb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'MRR Change MoM %' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]), 
+			        FILTER(ALL('DimDate'), NOT ISBLANK([MRR Change]))
+			    )
+			VAR CurrentVal = CALCULATE([MRR Change], 'DimDate'[Year Month] = LastValidMonth)
+			
+			VAR PrevValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]), 
+			        FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([MRR Change]))
+			    )
+			VAR PrevVal = CALCULATE([MRR Change], 'DimDate'[Year Month] = PrevValidMonth)
+			
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+			```
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 7a602458-9f6a-423b-9779-bc896896bb7f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'MRR Change YoY %' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]), 
+			        FILTER(ALL('DimDate'), NOT ISBLANK([MRR Change]))
+			    )
+			VAR CurrentVal = CALCULATE([MRR Change], 'DimDate'[Year Month] = LastValidMonth)
+			
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([MRR Change], 'DimDate'[Year Month] = PrevYearMonth)
+			
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+			```
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 52270435-b70d-438e-b1b5-cad0f9fc1c76
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Latest Total MRR' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), NOT ISBLANK([Total ARR]))
+			    )
+			RETURN
+			CALCULATE(
+			    [Total ARR] / 12, 
+			    'DimDate'[Year Month] = LastValidMonth
+			)
+			```
+		lineageTag: 032bf16c-e08c-4eeb-a123-fbd6eb77d487
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Recognized Revenue' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), NOT ISBLANK([Recognized Services Revenue]))
+			    )
+			RETURN
+			CALCULATE(
+			    [Recognized Services Revenue],
+			    'DimDate'[Year Month] = LastValidMonth
+			)
+			```
+		lineageTag: a87673f4-c81a-4d31-abfe-84e280cc9243
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ARPU = DIVIDE([Total ARR], [Active Customers])
+		lineageTag: f2cd35c4-a6a0-46dd-8013-049d513765e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'NRR MoM' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([NRR])))
+			VAR CurrentVal = CALCULATE([NRR], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([NRR])))
+			VAR PrevVal = CALCULATE([NRR], 'DimDate'[Year Month] = PrevValidMonth)
+			RETURN CurrentVal - PrevVal
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 0c1e7461-2322-4c55-b261-07efcadf178e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'NRR YoY' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([NRR])))
+			VAR CurrentVal = CALCULATE([NRR], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([NRR], 'DimDate'[Year Month] = PrevYearMonth)
+			RETURN CurrentVal - PrevVal
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 58713b3b-7787-4ff9-a450-b2367c841d8f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Recognized Rev MoM %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Recognized Services Revenue])))
+			VAR CurrentVal = CALCULATE([Recognized Services Revenue], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([Recognized Services Revenue])))
+			VAR PrevVal = CALCULATE([Recognized Services Revenue], 'DimDate'[Year Month] = PrevValidMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 919261a3-7685-4f66-8b93-79eb0ed830ca
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Rev Per Hour MoM %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Revenue per Hour])))
+			VAR CurrentVal = CALCULATE([Revenue per Hour], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), 'DimDate'[Year Month] < LastValidMonth && NOT ISBLANK([Revenue per Hour])))
+			VAR PrevVal = CALCULATE([Revenue per Hour], 'DimDate'[Year Month] = PrevValidMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 92230728-25e7-4c4e-812b-0de24274e896
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Recognized Rev YoY %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Recognized Services Revenue])))
+			VAR CurrentVal = CALCULATE([Recognized Services Revenue], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([Recognized Services Revenue], 'DimDate'[Year Month] = PrevYearMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 4d5e5e61-d289-4c83-b58e-74fe5ce313cd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Rev Per Hour YoY %' =
+			
+			VAR LastValidMonth = CALCULATE(MAX('DimDate'[Year Month]), FILTER(ALL('DimDate'), NOT ISBLANK([Revenue per Hour])))
+			VAR CurrentVal = CALCULATE([Revenue per Hour], 'DimDate'[Year Month] = LastValidMonth)
+			VAR PrevYearMonth = (VALUE(LEFT(LastValidMonth, 4)) - 1) & "-" & RIGHT(LastValidMonth, 2)
+			VAR PrevVal = CALCULATE([Revenue per Hour], 'DimDate'[Year Month] = PrevYearMonth)
+			RETURN DIVIDE(CurrentVal - PrevVal, PrevVal)
+		formatString: +#,0.0% "↗";-#,0.0% "↘";0.0% "➔"
+		lineageTag: 5243904b-87e2-49e3-af63-2ec4175fb9bc
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Latest Revenue per Hour' = ```
+			
+			VAR LastValidMonth = 
+			    CALCULATE(
+			        MAX('DimDate'[Year Month]),
+			        FILTER(ALL('DimDate'), NOT ISBLANK([Revenue per Hour]))
+			    )
+			RETURN
+			CALCULATE(
+			    [Revenue per Hour],
+			    'DimDate'[Year Month] = LastValidMonth
+			)
+			```
+		lineageTag: e5952471-1132-4b55-a8b8-bc954215a6df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Churn ARR' =
+			
+			VAR LastMonthWithData =
+			    CALCULATE ( MAX ( 'DimDate'[Year Month] ), FILTER ( ALL ( 'DimDate' ), NOT ISBLANK ( [Total ARR] ) ) )
+			RETURN
+			    CALCULATE ( [Churn ARR], 'DimDate'[Year Month] = LastMonthWithData )
+		formatString: 0
+		lineageTag: 7dbf0bba-491b-46e2-ac83-a27851449e7f
+
+	measure 'Latest GRR' =
+			
+			VAR LastMonthWithData =
+			    CALCULATE ( MAX ( 'DimDate'[Year Month] ), FILTER ( ALL ( 'DimDate' ), NOT ISBLANK ( [Total ARR] ) ) )
+			RETURN
+			    CALCULATE ( [GRR], 'DimDate'[Year Month] = LastMonthWithData )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4a61ca9f-0bc5-4d80-9e52-7ebbc4168fb8
+
+	measure 'Net New ARR' = [New ARR] + [Expansion ARR] + [Contraction ARR] + [Churn ARR]
+		formatString: 0
+		lineageTag: 4b7a8703-77ce-4310-a70a-4d94267af3e5
+
+	partition RR_Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

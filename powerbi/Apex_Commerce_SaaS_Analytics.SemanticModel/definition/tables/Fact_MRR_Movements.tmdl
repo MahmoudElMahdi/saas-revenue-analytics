@@ -1,0 +1,107 @@
+table Fact_MRR_Movements
+	lineageTag: c1c13f9f-e918-4547-ae54-92f01ea2d2fc
+
+	column Movement_Key
+		dataType: string
+		lineageTag: 919cbe1b-9e73-4355-9806-dd517ff46699
+		summarizeBy: none
+		sourceColumn: Movement_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7d2c4ccf-2c55-41be-a1c5-505f051dfdc7
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Customer_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e91f7de-9160-43e2-9b4d-3114814afb51
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81a93e9a-0604-4e8b-b56d-811200d25b5e
+		summarizeBy: none
+		sourceColumn: Product_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subscription_ID
+		dataType: string
+		lineageTag: b6329db0-89ad-4150-9472-b7c7b5147492
+		summarizeBy: none
+		sourceColumn: Subscription_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Change_Type
+		dataType: string
+		lineageTag: 3321641a-1b12-4339-9ea8-4f1b9fc0af30
+		summarizeBy: none
+		sourceColumn: Change_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: ee67e04a-2f82-43cd-84c8-c07a2d2102d0
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Billing_Frequency
+		dataType: string
+		lineageTag: 5e80bce4-a1ff-4232-9d5d-b8bfc965fcdd
+		summarizeBy: none
+		sourceColumn: Billing_Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column MRR_Amount_EUR
+		dataType: int64
+		formatString: 0
+		lineageTag: 38d1009b-4137-4ff2-99bc-afb11c8df48d
+		summarizeBy: sum
+		sourceColumn: MRR_Amount_EUR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARR_Amount_EUR
+		dataType: int64
+		formatString: 0
+		lineageTag: 9358de9d-7deb-4afc-be1a-10fbdac5cbf4
+		summarizeBy: sum
+		sourceColumn: ARR_Amount_EUR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_MRR_Movements = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents(OutputFolderPath & "Fact_MRR_Movements.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Movement_Key", type text}, {"Date", type date}, {"Customer_Key", Int64.Type}, {"Product_Key", Int64.Type}, {"Subscription_ID", type text}, {"Change_Type", type text}, {"Reason", type text}, {"Billing_Frequency", type text}, {"MRR_Amount_EUR", Int64.Type}, {"ARR_Amount_EUR", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

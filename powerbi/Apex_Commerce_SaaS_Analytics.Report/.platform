@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Apex_Commerce_SaaS_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cb839fe8-6a55-4fea-8395-006bbf8e8411"
+  }
+}

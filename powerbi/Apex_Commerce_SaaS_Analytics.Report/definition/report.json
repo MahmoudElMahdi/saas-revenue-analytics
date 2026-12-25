@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU08",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Power_BI_Theme_Generator_-_BIB7000942858836576.json",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU08",
+          "path": "BaseThemes/Fluent2-CY26SU08.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "apex_commerce_logo.png",
+          "path": "apex_commerce_logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "bar-chart2694567085120313.svg",
+          "path": "bar-chart2694567085120313.svg",
+          "type": "Image"
+        },
+        {
+          "name": "coins00775064855504326.svg",
+          "path": "coins00775064855504326.svg",
+          "type": "Image"
+        },
+        {
+          "name": "coins42275411824195286.svg",
+          "path": "coins42275411824195286.svg",
+          "type": "Image"
+        },
+        {
+          "name": "contacts9827313222380804.svg",
+          "path": "contacts9827313222380804.svg",
+          "type": "Image"
+        },
+        {
+          "name": "insights2918849552444943.svg",
+          "path": "insights2918849552444943.svg",
+          "type": "Image"
+        },
+        {
+          "name": "line-chart9575867940999613.svg",
+          "path": "line-chart9575867940999613.svg",
+          "type": "Image"
+        },
+        {
+          "name": "percent11055274302203444.svg",
+          "path": "percent11055274302203444.svg",
+          "type": "Image"
+        },
+        {
+          "name": "pie-chart3513034966793712.svg",
+          "path": "pie-chart3513034966793712.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Power_BI_Theme_Generator_-_BIB7000942858836576.json",
+          "path": "Power_BI_Theme_Generator_-_BIB7000942858836576.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "report4783037476767632.svg",
+          "path": "report4783037476767632.svg",
+          "type": "Image"
+        },
+        {
+          "name": "trending-down9499199278113776.svg",
+          "path": "trending-down9499199278113776.svg",
+          "type": "Image"
+        },
+        {
+          "name": "user-verified9160122935863447.svg",
+          "path": "user-verified9160122935863447.svg",
+          "type": "Image"
+        },
+        {
+          "name": "user-verified9479872784212502.svg",
+          "path": "user-verified9479872784212502.svg",
+          "type": "Image"
+        },
+        {
+          "name": "wallet08208470967290493.svg",
+          "path": "wallet08208470967290493.svg",
+          "type": "Image"
+        },
+        {
+          "name": "wallet8380461187323948.svg",
+          "path": "wallet8380461187323948.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

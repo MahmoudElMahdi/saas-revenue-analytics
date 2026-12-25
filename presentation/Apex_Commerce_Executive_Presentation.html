@@ -1,374 +1,1711 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Commerce - Finance & SaaS Metrics</title>
-    <!-- Reveal.js CSS for Slide Formatting -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css" id="theme">
-    <!-- Modern Font: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #0F172A; /* Slate 900 */
-            --accent-color: #3B82F6; /* Blue 500 */
-            --positive-color: #10B981; /* Emerald 500 */
-            --negative-color: #EF4444; /* Red 500 */
-            --bg-color: #F8FAFC; /* Slate 50 */
-        }
-        
-        .reveal {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Commerce — B2B SaaS Revenue Analytics | Portfolio Case Study</title>
+  <link rel="icon" type="image/png" href="../assets/apex_commerce_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.92);
+      --surface-muted: #eef3f9;
+      --border: #dce4ef;
+      --border-strong: #c2cfe0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --positive: #047857;
+      --positive-bg: #ecfdf5;
+      --negative: #b91c1c;
+      --negative-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 32px -8px rgba(15, 23, 42, 0.1);
+      --grid-dot: rgba(148, 163, 184, 0.25);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
-        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
-            font-family: 'Inter', sans-serif;
-            color: var(--primary-color);
-            font-weight: 700;
-            text-transform: none;
-            letter-spacing: -0.02em;
-        }
+    html[data-theme="dark"] {
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-elevated: rgba(17, 24, 39, 0.92);
+      --surface-muted: #1a2436;
+      --border: #273549;
+      --border-strong: #3b4d68;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --accent: #60a5fa;
+      --accent-strong: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --positive: #34d399;
+      --positive-bg: rgba(16, 185, 129, 0.14);
+      --negative: #f87171;
+      --negative-bg: rgba(239, 68, 68, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --code-bg: #060a13;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      --grid-dot: rgba(148, 163, 184, 0.12);
+    }
 
-        .reveal h1 { font-size: 2.5em; margin-bottom: 20px; }
-        .reveal h2 { 
-            font-size: 1.6em; 
-            margin-bottom: 40px;
-            position: relative;
-            display: inline-block;
-        }
-        
-        .reveal h2::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -10px;
-            width: 60px;
-            height: 4px;
-            background-color: var(--accent-color);
-            border-radius: 2px;
-        }
+    *, *::before, *::after { box-sizing: border-box; }
 
-        .reveal h3 { font-size: 1.2em; font-weight: 600; color: #475569; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        .reveal p, .reveal li {
-            font-size: 0.85em;
-            color: #334155;
-            line-height: 1.6;
-        }
+    /* Accessibility & Focus */
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 2000;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { inset-block-start: 0.75rem; }
 
-        .reveal ul {
-            display: block;
-            margin-left: 1.5em;
-        }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-        .reveal li { margin-bottom: 20px; }
+    /* Top Chrome */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
 
-        /* Highlight classes */
-        .highlight { color: var(--negative-color); font-weight: 700; background: #FEF2F2; padding: 2px 8px; border-radius: 4px; }
-        .positive { color: var(--positive-color); font-weight: 700; background: #ECFDF5; padding: 2px 8px; border-radius: 4px; }
-        .accent { color: var(--accent-color); font-weight: 700; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+    .brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    html[data-theme="dark"] .brand img,
+    html[data-theme="dark"] .hero-logo {
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.7)) brightness(1.08);
+    }
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-        /* Logo watermark */
-        .watermark {
-            position: absolute;
-            top: 30px;
-            right: 40px;
-            width: 150px;
-            z-index: 1000;
-            opacity: 0.9;
-        }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
-        .title-logo {
-            width: 280px;
-            margin-bottom: 30px !important;
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-        }
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-inline: 0.5rem;
+    }
+    .dot-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .dot-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dot-btn[aria-current="step"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
 
-        /* Modern Image Placeholder */
-        .image-placeholder {
-            width: 100%;
-            height: 320px;
-            background: rgba(255, 255, 255, 0.7);
-            border: 2px dashed #94A3B8;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 30px auto 0;
-            color: #64748B;
-            font-weight: 600;
-            font-size: 0.8em;
-            backdrop-filter: blur(4px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s ease;
-        }
-        
-        .image-placeholder:hover {
-            border-color: var(--accent-color);
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--accent-color);
-        }
+    .icon-btn {
+      height: 34px;
+      padding: 0 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--accent);
+    }
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-width: 48px;
+      text-align: center;
+    }
 
-        /* Glassmorphism Card for Text */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-            backdrop-filter: blur(10px);
-            text-align: left;
-        }
+    .progress-track {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 150;
+      background: transparent;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 11.11%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.25s ease;
+    }
 
-        .flex-container {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-        .flex-col {
-            flex: 1;
-        }
-        
-        /* Table styles */
-        table.agenda {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85em;
-        }
-        table.agenda th, table.agenda td {
-            text-align: left;
-            padding: 15px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        table.agenda th {
-            color: var(--primary-color);
-            font-weight: 700;
-        }
-        table.agenda td:first-child {
-            color: var(--accent-color);
-            font-weight: 600;
-            width: 25%;
-        }
-    </style>
+    /* Stage & Slides */
+    main#deck {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 2.25rem 2.5rem;
+      min-height: calc(100dvh - 118px);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .slide.is-active {
+      display: flex;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .slide.is-active {
+        animation: slideIn 0.24s ease-out;
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* Overview mode */
+    body.overview-mode main#deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    body.overview-mode .slide {
+      display: flex;
+      min-height: 240px;
+      padding: 1.25rem;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    body.overview-mode .slide:hover {
+      border-color: var(--accent);
+    }
+    body.overview-mode .slide-body {
+      zoom: 0.56;
+      pointer-events: none;
+    }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.12; }
+    h2 { font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.2; }
+    h3 { font-size: 1.05rem; font-weight: 700; }
+    p { margin: 0; color: var(--text-muted); }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .slide-header p.subtitle {
+      font-size: 0.92rem;
+      max-width: 720px;
+      margin-top: 0.35rem;
+    }
+    .slide-num-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 1.25rem; }
+    .grid-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 1.25rem; }
+
+    .card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+    .card-white {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--border); }
+    .pill-pos { background: var(--positive-bg); color: var(--positive); }
+    .pill-neg { background: var(--negative-bg); color: var(--negative); }
+    .pill-warn { background: var(--warning-bg); color: var(--warning); }
+
+    .mono { font-family: var(--font-mono); font-size: 0.85em; }
+
+    /* Hero Slide */
+    .hero-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .hero-logo {
+      width: min(290px, 65vw);
+      height: auto;
+    }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tech-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ETL Funnel */
+    .etl-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .etl-node {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .etl-node strong { font-size: 0.86rem; color: var(--text); }
+    .etl-counts {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .etl-note { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Accessible Tabs */
+    .tablist {
+      display: flex;
+      gap: 0.25rem;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0.6rem 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    .tab-panel-inner {
+      padding-top: 0.85rem;
+    }
+
+    pre.code-block {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+    }
+
+    /* Charts & SVG */
+    .chart-box {
+      position: relative;
+      width: 100%;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--code-bg);
+      color: #f8fafc;
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      line-height: 1.35;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .chart-tooltip.visible { opacity: 1; }
+
+    /* Lists */
+    ul.clean-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    ul.clean-list li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    ul.clean-list li strong { color: var(--text); }
+
+    /* Responsive Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      container-type: inline-size;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.82rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 0.65rem 0.85rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table th:first-child, table.data-table td:first-child {
+      text-align: left;
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      font-weight: 600;
+    }
+    table.data-table thead th {
+      position: sticky;
+      inset-block-start: 0;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      z-index: 2;
+    }
+    table.data-table thead th:first-child { z-index: 3; background: var(--surface-muted); }
+
+    /* Progress bar rows */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 90px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Action Links */
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn-link.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-link:hover { opacity: 0.92; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-5-7, .grid-7-5, .etl-flow {
+        grid-template-columns: 1fr;
+      }
+      .slide { padding: 1.4rem; min-height: auto; }
+      .slide-dots { display: none; }
+    }
+
+    @media print {
+      .topbar, .progress-track { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      main#deck { max-width: none; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 1rem;
+        min-height: 92vh;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .tab-btn[aria-selected="true"]::after { border-block-end: 3px solid Highlight; }
+      .dot-btn[aria-current="step"] { background: Highlight; color: HighlightText; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Persistent Logo Watermark -->
-    
+  <a href="#deck" class="skip-link">Skip to presentation</a>
 
-    <div class="reveal">
-        <div class="slides">
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
 
-            <!-- Slide 1: Title -->
-            <section>
-                <div style="display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.4em; color:#0F172A; letter-spacing:-0.03em; margin-bottom:20px;">
-    <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:linear-gradient(135deg, #3B82F6, #1D4ED8); color:white; border-radius:10px; font-size:0.8em; box-shadow:0 4px 12px rgba(59,130,246,0.3);">▲</span>
-    <span>Apex<span style="color:#3B82F6;">Commerce</span></span>
-</div>
-                <h1>Finance & Recurring Revenue</h1>
-                <h3>Data Analyst Candidate Business Case</h3>
-                <br>
-                <div style="display: inline-block; padding: 8px 24px; background: var(--accent-color); color: white; border-radius: 30px; font-size: 0.6em; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;">
-                    Final Presentation
-                </div>
-                <p style="margin-top: 30px;"><small style="color: #64748B;">Prepared by: <strong>Mahmoud Elmahdy</strong></small></p>
-            </section>
-
-            <!-- Slide 2: Agenda (Complying with Presentation Table) -->
-            <section>
-                <h2>Agenda</h2>
-                <div class="glass-card">
-                    <table class="agenda">
-                        <tr>
-                            <th>Timing</th>
-                            <th>Content</th>
-                        </tr>
-                        <tr>
-                            <td>5 minutes</td>
-                            <td>Python preparation approach, validation, and data-quality decisions</td>
-                        </tr>
-                        <tr>
-                            <td>10 minutes</td>
-                            <td>Power BI model, DAX measures, and dashboard demonstration</td>
-                        </tr>
-                        <tr>
-                            <td>5 minutes</td>
-                            <td>Business findings and recommendations</td>
-                        </tr>
-                        <tr>
-                            <td>15 minutes</td>
-                            <td>Technical and Finance Q&A</td>
-                        </tr>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Slide 3: Python Prep & Data Quality -->
-            <section>
-                <h2>Data Prep & Quality (Python)</h2>
-                <div class="flex-container">
-                    <div class="flex-col glass-card" style="font-size: 0.8em; padding: 20px;">
-                        <h4 style="color: var(--accent-color); margin-top: 0;">Approach & Validation</h4>
-                        <ul style="padding-left: 20px;">
-                            <li><strong>Cleansing:</strong> Removed prefixes, normalized categorical text to Title Case, and standardized diverse date formats.</li>
-                            <li><strong>Referential Integrity:</strong> Identified and isolated "orphan" records in Subscription Changes to ensure a strict relational model.</li>
-                            <li><strong>Semantic Alignment:</strong> Merged 'Cancellation' into 'Churn' to accurately reflect revenue leakage.</li>
-                            <li><strong>Quality Gates:</strong> Automated checks for duplicates, nulls, negative financial values, and unexpected status types prior to CSV export.</li>
-                        </ul>
-                    </div>
-                    <div class="flex-col">
-                        <div class="image-placeholder" style="margin-top: 0;">
-                            [PLACEHOLDER: Snippet of Python code / Data Quality Gates]
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 4: Power BI Semantic Model & DAX -->
-            <section>
-                <h2>Power BI Model & DAX</h2>
-                <div class="flex-container">
-                    <div class="flex-col glass-card" style="font-size: 0.85em; padding: 20px;">
-                        <ul style="margin: 0; padding-left: 20px;">
-                            <li><strong>Star Schema:</strong> Built a clear, performant model surrounding a dedicated `DimDate` table.</li>
-                            <li><strong>DAX Complexity:</strong>
-                                <ul>
-                                    <li>Cumulative `Total ARR` logic adjusting for active dates.</li>
-                                    <li>Dynamic MoM% and YoY% calculations immune to blank periods.</li>
-                                </ul>
-                            </li>
-                            <li><strong>Portability:</strong> Data loading utilizes a dynamic `OutputFolderPath` parameter (Zero hardcoded local paths).</li>
-                        </ul>
-                    </div>
-                    <div class="flex-col">
-                        <div class="image-placeholder" style="margin-top: 0;">
-                            [PLACEHOLDER: Insert Image of Power BI Data Model / Star Schema]
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Slide 5: Dashboard Demonstration -->
-            <section>
-                <h2>Dashboard Demonstration</h2>
-                <div class="glass-card" style="text-align: center; padding: 40px;">
-                    <p style="font-size: 1.2em; font-weight: 600; color: var(--accent-color); margin-bottom: 10px;">Live Walkthrough</p>
-                    <p style="color: #64748B;">(Switching to Power BI Desktop / Service)</p>
-                    <br>
-                    <div style="display: flex; justify-content: center; gap: 20px; font-size: 0.8em; color: #475569;">
-                        <span>✓ Executive Summary</span>
-                        <span>✓ SaaS Metrics</span>
-                        <span>✓ Customers</span>
-                        <span>✓ Professional Services</span>
-                    </div>
-                </div>
-                <div class="image-placeholder" style="height: 150px;">
-                    [PLACEHOLDER: Insert Main Dashboard Screenshot if exporting to PDF]
-                </div>
-            </section>
-
-            <!-- Slide 6: Business Findings (SaaS) -->
-            <section>
-                <h2>Findings: SaaS Metrics</h2>
-                <div class="flex-container">
-                    <div class="flex-col glass-card" style="font-size: 0.8em;">
-                        <h4 style="margin-top: 0; color: #475569;">The Growth Engine</h4>
-                        <ul style="list-style-type: none; padding: 0; margin: 0;">
-                            <li>🟢 <span class="positive">New ARR: +€21.75M</span></li>
-                            <li>🟢 <span class="positive">Expansion ARR: +€3.31M</span> (Led heavily by SMBs)</li>
-                        </ul>
-                        <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 15px 0;">
-                        <h4 style="margin-top: 0; color: #475569;">The Leakage</h4>
-                        <ul style="list-style-type: none; padding: 0; margin: 0;">
-                            <li>🔴 <span class="highlight">Churn ARR: -€4.32M</span> (Severely concentrated in Mid-market)</li>
-                            <li>🔴 <span class="highlight">Contraction ARR: -€1.15M</span></li>
-                        </ul>
-                    </div>
-                    <div class="flex-col">
-                        <div class="image-placeholder" style="margin-top: 0; height: 250px;">
-                            [PLACEHOLDER: Insert "ARR Waterfall" Visual]
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 7: Business Findings (PS) -->
-            <section>
-                <h2>Findings: Professional Services</h2>
-                <div class="glass-card" style="margin-bottom: 20px; font-size: 0.9em;">
-                    <ul>
-                        <li><strong>Strongest Region:</strong> <span class="accent">Europe</span> dominates PS revenue generation (>€6.6M in Consulting alone).</li>
-                        <li><strong>Weakest Region:</strong> <span class="highlight">Latin America</span> consistently produces the lowest PS revenue overall (€1.0M - €1.9M).</li>
-                        <li><strong>Project Types:</strong> <strong>Consulting</strong> generates the highest revenue universally. Integration and Upgrade projects yield comparatively lower revenue.</li>
-                    </ul>
-                </div>
-                <div class="image-placeholder" style="height: 250px; margin-top: 0;">
-                    [PLACEHOLDER: Insert "Revenue by Project Type and Region" Combo Chart]
-                </div>
-            </section>
-
-            <!-- Slide 8: Recommendations -->
-            <section>
-                <h2>Recommended Actions</h2>
-                <div class="flex-container">
-                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
-                        <h4 style="color: var(--negative-color); margin-top: 0;">1. Target Mid-Market Retention</h4>
-                        <p>Mid-market is bleeding €1.90M in Churn.</p>
-                        <ul style="padding-left: 15px;">
-                            <li>Deploy predictive health-scoring algorithms.</li>
-                            <li>Execute proactive outreach campaigns to "at-risk" clients.</li>
-                        </ul>
-                    </div>
-                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
-                        <h4 style="color: var(--positive-color); margin-top: 0;">2. Capitalize on SMB Playbooks</h4>
-                        <p>SMBs show a tremendous propensity to expand (€1.67M).</p>
-                        <ul style="padding-left: 15px;">
-                            <li>Productize successful SMB upsell journeys via standardized packages.</li>
-                        </ul>
-                    </div>
-                    <div class="flex-col glass-card" style="padding: 15px; font-size: 0.75em;">
-                        <h4 style="color: var(--accent-color); margin-top: 0;">3. Restructure LATAM PS</h4>
-                        <p>LATAM trails all regions significantly.</p>
-                        <ul style="padding-left: 15px;">
-                            <li>Investigate delivery inefficiencies vs. market penetration.</li>
-                            <li>Optimize mix toward high-yield Consulting projects.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 9: Q&A -->
-            <section>
-                <div style="display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.4em; color:#0F172A; letter-spacing:-0.03em; margin-bottom:20px;">
-    <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:linear-gradient(135deg, #3B82F6, #1D4ED8); color:white; border-radius:10px; font-size:0.8em; box-shadow:0 4px 12px rgba(59,130,246,0.3);">▲</span>
-    <span>Apex<span style="color:#3B82F6;">Commerce</span></span>
-</div>
-                <h1>Q&A</h1>
-                <div class="glass-card" style="text-align: center; max-width: 600px; margin: 0 auto;">
-                    <p style="font-size: 1.1em; font-weight: 600; color: var(--primary-color);">Open for Technical and Finance Questions</p>
-                </div>
-            </section>
-
-        </div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/apex_commerce_logo_transparent.png" alt="Apex Commerce">
+      <span class="brand-tag">Portfolio Case Study</span>
     </div>
 
-    <!-- Reveal.js Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
-    <script>
-        Reveal.initialize({
-            hash: true,
-            slideNumber: 'c/t',
-            controls: true,
-            progress: true,
-            center: false,
-            margin: 0.1,
-            transition: 'fade', // Modern fade transition
-            backgroundTransition: 'fade'
+    <nav class="controls" aria-label="Slide navigation">
+      <button type="button" class="icon-btn" id="prevBtn" aria-label="Previous slide">← Prev</button>
+      <div class="slide-dots" id="slideDots" aria-label="Jump to slide"></div>
+      <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 09</span>
+      <button type="button" class="icon-btn" id="nextBtn" aria-label="Next slide">Next →</button>
+      <button type="button" class="icon-btn" id="overviewBtn" aria-pressed="false" title="Toggle slide overview (G)">Grid</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-pressed="false" title="Toggle light or dark theme">Theme</button>
+    </nav>
+  </header>
+
+  <main id="deck" tabindex="-1">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide is-active" data-title="Overview" aria-label="Slide 1: Project Overview">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">End-to-End Analytics Engineering Showcase</div>
+          <span class="slide-num-badge">01 / 09</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-chip">Python · pandas · NumPy</span>
+          <span class="tech-chip">Kimball Dual-Fact Star Schema</span>
+          <span class="tech-chip">Power BI · PBIP · TMDL · DAX</span>
+        </div>
+      </div>
+
+      <div class="slide-body hero-wrap">
+        <img src="../assets/apex_commerce_logo_transparent.png" alt="Apex Commerce" class="hero-logo">
+        <div>
+          <h1>B2B SaaS Financial &amp; Subscription Revenue Analytics</h1>
+          <p class="subtitle" style="margin-top:0.75rem; font-size:1.05rem; max-width:850px;">
+            An executive-ready BI &amp; data engineering project turning fragmented raw billing exports into a reconciled
+            <strong>Kimball Dual-Fact Star Schema</strong>—tracking MRR/ARR waterfalls, Net Revenue Retention, churn risk,
+            and Professional Services profitability across <strong>300 customer accounts</strong> and <strong>36 months</strong>.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Ending ARR (2025-12)</span>
+            <span class="kpi-value">€19.60M</span>
+            <span class="kpi-sub">€19,595,400 reconciled (0.00% var.)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Latest NRR / GRR</span>
+            <span class="kpi-value">98.7%</span>
+            <span class="kpi-sub">98.66% in 2025-12 vs. &gt;110% goal</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Active Customers</span>
+            <span class="kpi-value">265 <span style="font-size:0.65em; color:var(--text-subtle);">/ 300</span></span>
+            <span class="kpi-sub">407 active subs (Ending_MRR &gt; 0)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">PS Revenue &amp; Yield</span>
+            <span class="kpi-value">€73.90M</span>
+            <span class="kpi-sub">€151.83/hr avg · €155.08/hr (2025-12)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span><strong>Mahmoud Elmahdy</strong> · Senior Data Analyst / BI Engineer</span>
+        <span>Use <kbd>←</kbd> <kbd>→</kbd> keys or <strong>Grid</strong> view to explore all 9 slides</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BUSINESS PROBLEM & OBJECTIVES -->
+    <section class="slide" data-title="Problem & Scope" aria-label="Slide 2: Business Challenge and Analytical Scope">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">01 · Business Context</div>
+          <h2>Why Raw SaaS Billing Exports Break Standard Reporting</h2>
+          <p class="subtitle">Solving recurring-revenue double-counting, static status blind spots, and disconnected project data.</p>
+        </div>
+        <span class="slide-num-badge">02 / 09</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div class="card-white">
+          <h3 style="margin-bottom:0.8rem; color:var(--negative);">Engineering &amp; Modeling Pitfalls Solved</h3>
+          <ul class="clean-list">
+            <li><strong>Semi-Additive Trap:</strong> Summing monthly recurring balances across quarters multiplies ARR; required separating movement deltas from month-end balance snapshots.</li>
+            <li><strong>Mixed-Format Date Inversion:</strong> Naive <code>dayfirst=True</code> parsing inverted ISO dates (<code>YYYY-DD-MM</code>), creating false churns and artificial event spikes.</li>
+            <li><strong>Duplicate &amp; Orphan Entities:</strong> Normalized IDs uncovered hidden duplicate customer accounts and unlinked <code>SUB-UNKNOWN-*</code> change events.</li>
+            <li><strong>Static Status Blind Spot:</strong> 4 contracts labeled <code>Active</code> had contracted to <code>&le; €0</code> MRR—requiring balance-driven active flags.</li>
+          </ul>
+        </div>
+
+        <div class="card-white">
+          <h3 style="margin-bottom:0.8rem; color:var(--accent);">Core Analytical Pillars Delivered</h3>
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <div class="card" style="padding:0.85rem 1rem;">
+              <strong>1. ARR Waterfall &amp; Growth Bridge</strong>
+              <p style="font-size:0.8rem;">Quantify New, Expansion, Contraction, and Churn ARR month-by-month with 0.00% reconciliation gap.</p>
+            </div>
+            <div class="card" style="padding:0.85rem 1rem;">
+              <strong>2. Segment Expansion vs. Retention Risk</strong>
+              <p style="font-size:0.8rem;">Pinpoint where upsell playbooks thrive (SMB) versus where churn concentrates (Mid-market).</p>
+            </div>
+            <div class="card" style="padding:0.85rem 1rem;">
+              <strong>3. Professional Services Efficiency</strong>
+              <p style="font-size:0.8rem;">Evaluate 1,200 delivery projects (486,714 hours) across regions, project types, and completion dates.</p>
+            </div>
+            <div class="card" style="padding:0.85rem 1rem;">
+              <strong>4. Transparent Source-Lag Governance</strong>
+              <p style="font-size:0.8rem;">Surface Nov–Dec 2025 extraction lag explicitly rather than silently filtering trailing periods.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Apex Commerce Analytics Portfolio</span>
+        <span>4 Source CSVs → 5 Conformed Star Schema Tables</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PYTHON ETL & DATA QUALITY -->
+    <section class="slide" data-title="Python ETL" aria-label="Slide 3: Python Data Engineering and Quality Gates">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">02 · Data Engineering (Python)</div>
+          <h2>Automated Cleansing, Entity Resolution &amp; Quality Gates</h2>
+          <p class="subtitle">All shaping and validation runs reproducibly inside <code>code/prepare_data.ipynb</code>—zero Power Query logic.</p>
+        </div>
+        <span class="slide-num-badge">03 / 09</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="etl-flow">
+          <div class="etl-node">
+            <strong>Customers → Dim_Customer</strong>
+            <span class="etl-counts">330 → 300 rows</span>
+            <span class="etl-note">Merged 30 duplicate ID pairs (27 exact, 3 legal-suffix); enriched cohorts &amp; <code>Segment_Sort</code>.</span>
+          </div>
+          <div class="etl-node">
+            <strong>Subscriptions (Master)</strong>
+            <span class="etl-counts">510 → 498 rows</span>
+            <span class="etl-note">Dropped 12 exact duplicate pairs; 0 inverted dates; 100% matched to initial <code>New</code> MRR.</span>
+          </div>
+          <div class="etl-node">
+            <strong>Changes → Fact_Movements</strong>
+            <span class="etl-counts">1,293 → 1,263 rows</span>
+            <span class="etl-note">Dropped 25 duplicate pairs; isolated 5 orphan rows (€2,250 MRR); merged Cancellation → Churn.</span>
+          </div>
+          <div class="etl-node">
+            <strong>Snapshot Expansion</strong>
+            <span class="etl-counts">9,985 EOM rows</span>
+            <span class="etl-note">36 months (2023-01–2025-12); dynamic <code>Is_Active_Subscription = (Ending_MRR &gt; 0)</code>.</span>
+          </div>
+          <div class="etl-node">
+            <strong>Projects → Fact_Projects</strong>
+            <span class="etl-counts">1,215 → 1,200 rows</span>
+            <span class="etl-note">Collapsed 12 status casing variants; imputed 49 regions, then stripped redundant <code>Region</code>.</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card-white">
+            <span class="pill pill-blue" style="margin-bottom:0.5rem;">parse_mixed_dates()</span>
+            <h3 style="margin-bottom:0.35rem;">Format-Aware Date Parser</h3>
+            <p style="font-size:0.82rem;">Separates ISO (<code>YYYY-MM-DD</code>) from slash dates (<code>DD/MM/YYYY</code>, fallback <code>MM/DD/YYYY</code>), eliminating <strong>27</strong> subscription &amp; <strong>146</strong> project inversions and <strong>93</strong> Start/Change mismatches.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-warn" style="margin-bottom:0.5rem;">Edge-Case Audit</span>
+            <h3 style="margin-bottom:0.35rem;">Active vs. Zero-MRR Contracts</h3>
+            <p style="font-size:0.82rem;">Surfaced <strong>4</strong> subscriptions labeled <code>Active</code> at <code>&le; €0</code> MRR (<code>SUB-00309</code>, <code>SUB-00366</code>, <code>SUB-00147</code>, <code>SUB-00362</code>) and preserved <code>SUB-00161</code>'s zero-to-positive reactivation.</p>
+          </div>
+          <div class="card-white">
+            <span class="pill pill-pos" style="margin-bottom:0.5rem;">0.00% Variance</span>
+            <h3 style="margin-bottom:0.35rem;">Automated Reconciliation Gates</h3>
+            <p style="font-size:0.82rem;">Verified <strong>€1,813,250</strong> initial MRR = <code>New</code> movements across all 498 contracts, and Movement Net ARR = Snapshot 2025-12 ARR (<strong>€19,595,400</strong>) across all 9,985 rows.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span><code>code/prepare_data.ipynb</code> · 5 Model-Ready CSVs Exported</span>
+        <span>17 shared names across distinct IDs preserved cleanly</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ARCHITECTURE & DAX -->
+    <section class="slide" data-title="Star Schema & DAX" aria-label="Slide 4: Kimball Dual-Fact Star Schema and DAX">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Semantic Architecture</div>
+          <h2>Kimball Dual-Fact Star Schema &amp; Power BI PBIP Model</h2>
+          <p class="subtitle">Pure <code>1:*</code> single-direction star schema separating flow deltas from EOM balance snapshots.</p>
+        </div>
+        <span class="slide-num-badge">04 / 09</span>
+      </div>
+
+      <div class="slide-body grid-7-5">
+        <div class="card-white" style="display:flex; flex-direction:column; justify-content:center;">
+          <h3 style="margin-bottom:0.65rem;">Relational Star Schema Diagram</h3>
+          <div class="chart-box">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Kimball Dual-Fact Star Schema showing Dim_Customer, DimDate, and Dim_Product connected 1-to-many to Fact_MRR_Movements, Fact_MRR_Monthly_Snapshot, and Fact_Projects">
+              <!-- Connector Lines -->
+              <g stroke="currentColor" stroke-opacity="0.35" stroke-width="2" fill="none">
+                <path d="M165 92 L245 145" />
+                <path d="M340 102 L265 145" />
+                <path d="M340 102 L475 145" />
+                <path d="M340 102 L340 285" />
+                <path d="M530 92 L290 145" />
+                <path d="M530 92 L505 145" />
+                <path d="M165 92 L255 285" />
+                <path d="M165 92 L185 180" />
+              </g>
+              <!-- Inactive relationship dashed line -->
+              <line x1="120" y1="92" x2="230" y2="285" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />
+
+              <!-- DimDate -->
+              <rect x="20" y="18" width="175" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="107" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">DimDate (DAX)</text>
+              <text x="107" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Date (PK) · Year · Quarter</text>
+              <text x="107" y="76" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Year Month · Month Name</text>
+
+              <!-- Dim_Customer -->
+              <rect x="235" y="18" width="210" height="84" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="340" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Dim_Customer (300)</text>
+              <text x="340" y="59" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Customer_Key (PK) · Segment_Sort</text>
+              <text x="340" y="75" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Region · Industry · Cohort_Month</text>
+              <text x="340" y="90" text-anchor="middle" font-size="10" fill="var(--text-subtle)">1 : * Single-Direction Filter</text>
+
+              <!-- Dim_Product -->
+              <rect x="480" y="18" width="180" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+              <text x="570" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Dim_Product (4)</text>
+              <text x="570" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Product_Key (PK)</text>
+              <text x="570" y="76" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Product_Family · Stream</text>
+
+              <!-- Fact_MRR_Movements -->
+              <rect x="30" y="145" width="275" height="98" rx="12" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="1.8" />
+              <text x="167" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Fact_MRR_Movements (1,263)</text>
+              <text x="167" y="187" text-anchor="middle" font-size="10.5" fill="var(--accent)">Grain: Transaction / Change Event</text>
+              <text x="167" y="205" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Movement_Key · Date · Customer_Key</text>
+              <text x="167" y="221" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Change_Type · Reason · ARR_Amount_EUR</text>
+
+              <!-- Fact_MRR_Monthly_Snapshot -->
+              <rect x="355" y="145" width="300" height="98" rx="12" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="1.8" />
+              <text x="505" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Fact_MRR_Monthly_Snapshot (9,985)</text>
+              <text x="505" y="187" text-anchor="middle" font-size="10.5" fill="var(--positive)">Grain: Subscription × EOM Month</text>
+              <text x="505" y="205" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Snapshot_Date · Beginning/Ending ARR</text>
+              <text x="505" y="221" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Is_Active_Subscription (Ending_MRR &gt; 0)</text>
+
+              <!-- Fact_Projects -->
+              <rect x="180" y="285" width="320" height="88" rx="12" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="1.8" />
+              <text x="340" y="309" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Fact_Projects (1,200)</text>
+              <text x="340" y="327" text-anchor="middle" font-size="10.5" fill="var(--warning)">Dual Date: Start_Date (Active) · End_Date (Inactive)</text>
+              <text x="340" y="344" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Project_Key · Customer_Key · Project_Type · Status</text>
+              <text x="340" y="360" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Total_Revenue_EUR · Total_Hours</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card-white">
+          <div class="tablist" role="tablist" aria-label="DAX and Architecture Patterns" data-tabgroup="dax">
+            <button type="button" class="tab-btn" role="tab" id="tab-dax-1" aria-selected="true">Semi-Additive ARR</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-dax-2" aria-selected="false">Role-Playing PS</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-dax-3" aria-selected="false">PBIP Portability</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-dax-1" tabindex="0">
+            <div class="tab-panel-inner">
+              <p style="font-size:0.82rem; margin-bottom:0.65rem;">Anchors balance cards and timelines to the latest snapshot date so quarterly or yearly views never sum balances across months:</p>
+              <pre class="code-block">Total ARR =
+VAR LastSnapDate = MAX(Fact_MRR_Monthly_Snapshot[Snapshot_Date])
+RETURN
+IF(
+    ISBLANK(LastSnapDate),
+    BLANK(),
+    CALCULATE(
+        SUM(Fact_MRR_Monthly_Snapshot[Ending_ARR]),
+        Fact_MRR_Monthly_Snapshot[Snapshot_Date] = LastSnapDate
+    )
+)
+
+NRR =
+DIVIDE(
+    [Starting ARR] + [Contraction ARR] + [Churn ARR] + [Expansion ARR],
+    [Starting ARR]
+)</pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-dax-2" hidden="until-found">
+            <div class="tab-panel-inner">
+              <p style="font-size:0.82rem; margin-bottom:0.65rem;">Tracks project delivery effort on <code>Start_Date</code> while recognizing Services Revenue on completion (<code>End_Date</code>) via an inactive relationship:</p>
+              <pre class="code-block">Recognized Services Revenue =
+CALCULATE(
+    [Total Services Revenue],
+    USERELATIONSHIP('DimDate'[Date], 'Fact_Projects'[End_Date])
+)
+
+Active Customers =
+VAR LastSnapDate = MAX(Fact_MRR_Monthly_Snapshot[Snapshot_Date])
+RETURN
+CALCULATE(
+    DISTINCTCOUNT(Fact_MRR_Monthly_Snapshot[Customer_Key]),
+    Fact_MRR_Monthly_Snapshot[Is_Active_Subscription] = TRUE(),
+    Fact_MRR_Monthly_Snapshot[Snapshot_Date] = LastSnapDate
+)</pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-dax-3" hidden="until-found">
+            <div class="tab-panel-inner">
+              <ul class="clean-list" style="margin-top:0.25rem;">
+                <li><strong>Git-Friendly PBIP + TMDL:</strong> Semantic model and report visuals stored as modular text definitions—enabling schema validation and clean diff reviews.</li>
+                <li><strong>Dynamic <code>OutputFolderPath</code> Parameter:</strong> Power Query only connects and assigns column types; zero transformations occur in M.</li>
+                <li><strong>Physical Sort Key:</strong> Pre-computed <code>Segment_Sort</code> (1=SMB, 2=Mid-market, 3=Enterprise) prevents DAX circular-dependency errors.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>TMDL Semantic Model · 3 Measure Groups (<code>RR_Measures</code>, <code>Customers_Measures</code>, <code>Project_Measures</code>)</span>
+        <span>0 Circular Dependencies · 0 Ambiguous Paths</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ARR WATERFALL & 36-MONTH TRAJECTORY -->
+    <section class="slide" data-title="ARR Growth & Waterfall" aria-label="Slide 5: ARR Bridge and 36-Month Trajectory">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">04 · Recurring Revenue Performance</div>
+          <h2>ARR Waterfall Bridge &amp; 36-Month Compounding Curve</h2>
+          <p class="subtitle">Strong acquisition (+€21.76M) and expansion (+€3.31M) offset by €5.48M in combined leakage to land at €19.60M ARR.</p>
+        </div>
+        <span class="slide-num-badge">05 / 09</span>
+      </div>
+
+      <div class="slide-body grid-5-7">
+        <div class="card-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+            <h3>Cumulative ARR Waterfall (€M)</h3>
+            <span class="pill pill-blue">2023-01 → 2025-12</span>
+          </div>
+          <div class="chart-box" id="waterfallBox">
+            <svg id="waterfallSvg" viewBox="0 0 430 280" role="img" aria-label="ARR Waterfall: New +21.76M, Expansion +3.31M, Contraction -1.15M, Churn -4.33M, Ending 19.60M"></svg>
+            <div class="chart-tooltip" id="wfTooltip"></div>
+          </div>
+          <p style="font-size:0.78rem; margin-top:0.5rem;">
+            Gross additions totaled <strong style="color:var(--positive);">€25.07M</strong> while gross erosion removed <strong style="color:var(--negative);">-€5.48M</strong> (79% Churn / 21% Contraction).
+          </p>
+        </div>
+
+        <div class="card-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem; flex-wrap:wrap;">
+            <h3>Ending ARR Trajectory (2023-01 – 2025-12)</h3>
+            <div style="display:flex; gap:0.35rem;">
+              <button type="button" class="icon-btn" id="arrModeMonthly" aria-pressed="true" style="height:28px; font-size:0.72rem;">Monthly (36m)</button>
+              <button type="button" class="icon-btn" id="arrModeQuarterly" aria-pressed="false" style="height:28px; font-size:0.72rem;">Quarterly (12q)</button>
+            </div>
+          </div>
+          <div class="chart-box" id="arrTrendBox">
+            <svg id="arrTrendSvg" viewBox="0 0 600 265" role="img" aria-label="36-month Ending ARR curve peaking at 20.26M in September 2025 and ending at 19.60M in December 2025"></svg>
+            <div class="chart-tooltip" id="arrTooltip"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; gap:0.75rem; margin-top:0.45rem; font-size:0.77rem; flex-wrap:wrap;">
+            <span><strong>Peak ARR:</strong> €20.26M (2025-09, 273 active accounts)</span>
+            <span class="pill pill-warn">Source Lag: Nov (18) &amp; Dec (6) events vs ~35–50/mo prior avg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Hover chart bars or points for exact EUR values</span>
+        <span>Reconciled: Movements Net ARR = 2025-12 Snapshot ARR (€19,595,400)</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SEGMENT, CHURN & PRODUCT ANALYSIS -->
+    <section class="slide" data-title="Segments & Churn" aria-label="Slide 6: Segment Expansion, Churn Risk, and Product Mix">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">05 · Customer &amp; Product Dynamics</div>
+          <h2>Segment Economics: SMB Expansion vs. Mid-Market Churn</h2>
+          <p class="subtitle">Contrasting expansion velocity against retention leakage across tiers, churn reasons, and product lines.</p>
+        </div>
+        <span class="slide-num-badge">06 / 09</span>
+      </div>
+
+      <div class="slide-body grid-7-5">
+        <div class="card-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <h3>Expansion vs. Churn &amp; Contraction by Segment</h3>
+            <span class="pill pill-neg">Mid-Market = 44% of Churn</span>
+          </div>
+          <div class="chart-box" id="segmentBox">
+            <svg id="segmentSvg" viewBox="0 0 600 265" role="img" aria-label="Segment comparison: SMB expansion 1.68M vs churn -1.41M; Mid-market expansion 1.20M vs churn -1.91M; Enterprise expansion 0.43M vs churn -1.01M"></svg>
+            <div class="chart-tooltip" id="segTooltip"></div>
+          </div>
+          <div class="grid-3" style="margin-top:0.5rem; gap:0.65rem;">
+            <div class="card" style="padding:0.6rem 0.75rem;">
+              <strong style="font-size:0.78rem;">SMB (131 active)</strong>
+              <p style="font-size:0.75rem;">€9.87M Ending ARR · Top upsell engine (+€1.68M)</p>
+            </div>
+            <div class="card" style="padding:0.6rem 0.75rem;">
+              <strong style="font-size:0.78rem;">Mid-market (96 active)</strong>
+              <p style="font-size:0.75rem;">€7.08M Ending ARR · Highest churn (-€1.91M)</p>
+            </div>
+            <div class="card" style="padding:0.6rem 0.75rem;">
+              <strong style="font-size:0.78rem;">Enterprise (38 active)</strong>
+              <p style="font-size:0.75rem;">€2.64M Ending ARR · Low expansion (+€433K)</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="card-white">
+            <h3 style="margin-bottom:0.75rem;">Churn ARR by Root Cause (87 Events)</h3>
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <div class="bar-row">
+                <span>Moved Platform (30)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:#ef4444;"></div></div>
+                <strong class="mono" style="text-align:right;">-€1.43M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Unknown (19)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:76%; background:#f97316;"></div></div>
+                <strong class="mono" style="text-align:right;">-€1.08M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Non-Renewal (21)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:69%; background:#f59e0b;"></div></div>
+                <strong class="mono" style="text-align:right;">-€0.99M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Cust. Cancel (17)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:58%; background:#94a3b8;"></div></div>
+                <strong class="mono" style="text-align:right;">-€0.83M</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-white">
+            <h3 style="margin-bottom:0.75rem;">Ending ARR by Product Family (2025-12)</h3>
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <div class="bar-row">
+                <span>Support Plus (97)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:#2563eb;"></div></div>
+                <strong class="mono" style="text-align:right;">€5.36M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Commerce Cloud (107)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:93%; background:#0ea5e9;"></div></div>
+                <strong class="mono" style="text-align:right;">€5.00M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Add-On (110)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:92.5%; background:#10b981;"></div></div>
+                <strong class="mono" style="text-align:right;">€4.96M</strong>
+              </div>
+              <div class="bar-row">
+                <span>Integration (93)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:79.6%; background:#6366f1;"></div></div>
+                <strong class="mono" style="text-align:right;">€4.27M</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>300 Total Accounts · 2023 Cohort: 155 · 2024 Cohort: 96 · 2025 Cohort: 49</span>
+        <span>407 Active Subscriptions across 4 Conformed Product Families</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PROFESSIONAL SERVICES PERFORMANCE -->
+    <section class="slide" data-title="Professional Services" aria-label="Slide 7: Professional Services Revenue and Yield">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">06 · Delivery &amp; Services Margin</div>
+          <h2>Professional Services: Regional Scale &amp; Project Mix</h2>
+          <p class="subtitle">€73.90M total delivery revenue across 1,200 projects and 486,714 hours (€151.83/hr portfolio average).</p>
+        </div>
+        <span class="slide-num-badge">07 / 09</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="card-white">
+          <div class="tablist" role="tablist" aria-label="Professional Services Views" data-tabgroup="ps">
+            <button type="button" class="tab-btn" role="tab" id="tab-ps-1" aria-selected="true">Regional &amp; Project Type Charts</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ps-2" aria-selected="false">Region × Project Matrix Table</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-ps-1" tabindex="0">
+            <div class="tab-panel-inner grid-2">
+              <div>
+                <h3 style="margin-bottom:0.5rem;">PS Revenue &amp; Rev/Hr by Region</h3>
+                <div class="chart-box">
+                  <svg id="psRegionSvg" viewBox="0 0 500 240" role="img" aria-label="PS revenue by region: Europe 25.49M, North America 18.28M, Asia Pacific 14.06M, Middle East 8.68M, Latin America 7.39M"></svg>
+                </div>
+              </div>
+              <div>
+                <h3 style="margin-bottom:0.5rem;">PS Revenue &amp; Yield by Project Type</h3>
+                <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.4rem;">
+                  <div class="bar-row">
+                    <span>Consulting (254)</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:100%; background:#2563eb;"></div></div>
+                    <strong class="mono" style="text-align:right;">€16.57M</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>Training (251)</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:94.9%; background:#0ea5e9;"></div></div>
+                    <strong class="mono" style="text-align:right;">€15.73M</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>Integration (235)</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:86.7%; background:#6366f1;"></div></div>
+                    <strong class="mono" style="text-align:right;">€14.37M</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>Upgrade (244)</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:83.7%; background:#8b5cf6;"></div></div>
+                    <strong class="mono" style="text-align:right;">€13.88M</strong>
+                  </div>
+                  <div class="bar-row">
+                    <span>Implementation (216)</span>
+                    <div class="bar-track"><div class="bar-fill" style="width:80.5%; background:#64748b;"></div></div>
+                    <strong class="mono" style="text-align:right;">€13.34M</strong>
+                  </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.9rem;">
+                  <span class="pill pill-pos">Training top yield: €158.47/hr</span>
+                  <span class="pill pill-neg">Implementation lowest: €147.96/hr</span>
+                  <span class="pill pill-blue">Completed: 997 · In Progress: 110 · Hold/Cancel: 93</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-ps-2" hidden="until-found">
+            <div class="tab-panel-inner">
+              <div tabindex="0" role="region" aria-labelledby="ps-matrix-caption" class="table-wrapper">
+                <table class="data-table">
+                  <caption id="ps-matrix-caption" style="text-align:left; padding:0.65rem 0.85rem; font-weight:700; color:var(--text);">Professional Services Revenue Matrix (EUR) — Region × Project Type</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Region</th>
+                      <th scope="col">Consulting</th>
+                      <th scope="col">Training</th>
+                      <th scope="col">Integration</th>
+                      <th scope="col">Upgrade</th>
+                      <th scope="col">Implementation</th>
+                      <th scope="col">Total</th>
+                      <th scope="col">Rev/Hr</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Europe</th><td>€6.67M</td><td>€4.86M</td><td>€4.36M</td><td>€4.73M</td><td>€4.87M</td><td><strong>€25.49M</strong></td><td>€150.63</td></tr>
+                    <tr><th scope="row">North America</th><td>€3.75M</td><td>€3.96M</td><td>€3.65M</td><td>€3.65M</td><td>€3.28M</td><td><strong>€18.28M</strong></td><td>€150.63</td></tr>
+                    <tr><th scope="row">Asia Pacific</th><td>€2.48M</td><td>€3.53M</td><td>€3.00M</td><td>€2.78M</td><td>€2.27M</td><td><strong>€14.06M</strong></td><td>€151.49</td></tr>
+                    <tr><th scope="row">Middle East</th><td>€1.78M</td><td>€1.53M</td><td>€2.01M</td><td>€1.69M</td><td>€1.67M</td><td><strong>€8.68M</strong></td><td>€155.33</td></tr>
+                    <tr><th scope="row">Latin America</th><td>€1.90M</td><td>€1.85M</td><td>€1.35M</td><td>€1.03M</td><td>€1.25M</td><td><strong>€7.39M</strong></td><td>€155.72</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Conformed Geography: <code>Fact_Projects</code> filtered cleanly via <code>Dim_Customer[Region]</code></span>
+        <span>Latest Start Month (2025-12): €155.08/hr across 454 hrs</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: STRATEGIC RECOMMENDATIONS -->
+    <section class="slide" data-title="Recommendations" aria-label="Slide 8: Strategic Business Recommendations">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">07 · Strategic Impact</div>
+          <h2>Three Data-Backed Priorities to Unlock &gt;110% NRR</h2>
+          <p class="subtitle">Translating descriptive SaaS metrics and project economics into high-leverage executive actions.</p>
+        </div>
+        <span class="slide-num-badge">08 / 09</span>
+      </div>
+
+      <div class="slide-body grid-3">
+        <div class="card-white" style="border-top:4px solid var(--negative);">
+          <span class="pill pill-neg" style="margin-bottom:0.65rem;">Priority 1 · Retention</span>
+          <h3 style="margin-bottom:0.6rem;">Stem Mid-Market Churn</h3>
+          <p style="font-size:0.84rem; margin-bottom:0.8rem;">
+            Mid-market accounts represent <strong>-€1.91M</strong> (44%) of all churned ARR, with <em>Moved Platform</em> as the #1 loss driver (-€1.43M overall).
+          </p>
+          <ul class="clean-list">
+            <li>Deploy early-warning Customer Success health scoring 90 days pre-renewal.</li>
+            <li>Close the <strong>19 "Unknown"</strong> churn-reason records (-€1.08M) with mandatory CS exit tags.</li>
+          </ul>
+        </div>
+
+        <div class="card-white" style="border-top:4px solid var(--positive);">
+          <span class="pill pill-pos" style="margin-bottom:0.65rem;">Priority 2 · Expansion</span>
+          <h3 style="margin-bottom:0.6rem;">Scale SMB Upsell Upmarket</h3>
+          <p style="font-size:0.84rem; margin-bottom:0.8rem;">
+            SMBs generated <strong>€1.68M</strong> in Expansion ARR (more than half of all expansion), while Enterprise lagged at <strong>€433K</strong>.
+          </p>
+          <ul class="clean-list">
+            <li>Package winning SMB <em>Add-On</em> &amp; <em>Support Plus</em> bundles for Enterprise account managers.</li>
+            <li>Target accounts with &gt;12 months tenure for multi-module cross-sell campaigns.</li>
+          </ul>
+        </div>
+
+        <div class="card-white" style="border-top:4px solid var(--accent);">
+          <span class="pill pill-blue" style="margin-bottom:0.65rem;">Priority 3 · Services Mix</span>
+          <h3 style="margin-bottom:0.6rem;">Grow LATAM &amp; Advisory Mix</h3>
+          <p style="font-size:0.84rem; margin-bottom:0.8rem;">
+            LATAM delivers top hourly rates (<strong>€155.72/hr</strong>) yet generates just <strong>€7.39M</strong> total vs. Europe's <strong>€25.49M</strong>.
+          </p>
+          <ul class="clean-list">
+            <li>Audit whether LATAM's gap is pipeline coverage or partner delivery capacity.</li>
+            <li>Shift attach mix toward <strong>Training</strong> (€158.47/hr) &amp; <strong>Consulting</strong> (€16.57M total).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Impact Goal: Lift NRR from 98.7% toward best-in-class B2B SaaS (&gt;110%)</span>
+        <span>Retention + Upmarket Expansion + PS Margin Mix</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: REPRODUCIBILITY & AUTHOR -->
+    <section class="slide" data-title="Deliverables & Author" aria-label="Slide 9: Project Deliverables and Author">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">08 · Portfolio Repository &amp; Artifacts</div>
+          <h2>Reproducible End-to-End Analytics Stack</h2>
+          <p class="subtitle">Explore the source notebook, Power BI PBIP project, data dictionary, and Star Schema CSV outputs.</p>
+        </div>
+        <span class="slide-num-badge">09 / 09</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div class="card-white">
+          <h3 style="margin-bottom:0.75rem;">Repository Artifacts</h3>
+          <ul class="clean-list">
+            <li><code>code/prepare_data.ipynb</code> — Full Python profiling, mixed-date parser, deduplication, edge-case audit &amp; Star Schema build.</li>
+            <li><code>output/*.csv</code> — 5 reconciled CSVs (<code>Dim_Customer</code>, <code>Dim_Product</code>, <code>Fact_MRR_Movements</code>, <code>Fact_MRR_Monthly_Snapshot</code>, <code>Fact_Projects</code>).</li>
+            <li><code>powerbi/Apex_Commerce_SaaS_Analytics.pbip</code> — Modular PBIP + TMDL semantic model with 5 interactive report pages.</li>
+            <li><code>documentation/</code> — Data dictionary, transformation summary &amp; data-quality evidence log.</li>
+          </ul>
+          <pre class="code-block" style="margin-top:0.85rem;">pip install -r code/requirements.txt
+# Run code/prepare_data.ipynb (Restart &amp; Run All)
+# Open powerbi/Apex_Commerce_SaaS_Analytics.pbip &amp; set OutputFolderPath</pre>
+        </div>
+
+        <div class="card-white" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <img src="../assets/apex_commerce_logo_transparent.png" alt="Apex Commerce" style="width:200px; height:auto; margin-bottom:0.9rem;">
+            <h3 style="font-size:1.3rem;">Mahmoud Elmahdy</h3>
+            <p style="font-weight:600; color:var(--accent); margin-bottom:0.75rem;">Senior Data Analyst / BI Engineer</p>
+            <p style="font-size:0.86rem;">
+              Specializing in recurring-revenue analytics, dimensional modeling (Kimball Star Schemas),
+              automated Python data quality pipelines, and enterprise Power BI semantic models.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1.25rem;">
+            <a href="https://github.com/Mahmoud-Elmahdy/saas-revenue-analytics" target="_blank" rel="noopener" class="btn-link primary">GitHub Repository ↗</a>
+            <a href="https://www.linkedin.com/in/mahmoud-elmahdy/" target="_blank" rel="noopener" class="btn-link">LinkedIn ↗</a>
+            <a href="https://mahmoud-elmahdy.github.io" target="_blank" rel="noopener" class="btn-link">Portfolio Website ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Built with Semantic HTML, Accessible Tabs &amp; Real-Data Inline SVG Charts</span>
+        <span>Thank you for exploring this case study</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      // --- Slide Navigation ---
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsWrap = document.getElementById('slideDots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const themeBtn = document.getElementById('themeBtn');
+
+      let current = 0;
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      slides.forEach((slide, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn';
+        btn.textContent = idx + 1;
+        btn.title = `Slide ${idx + 1}: ${slide.dataset.title || ''}`;
+        btn.setAttribute('aria-label', `Go to slide ${idx + 1}: ${slide.dataset.title || ''}`);
+        btn.addEventListener('click', () => {
+          document.body.classList.remove('overview-mode');
+          overviewBtn.setAttribute('aria-pressed', 'false');
+          goTo(idx);
         });
-    </script>
+        dotsWrap.appendChild(btn);
+
+        slide.addEventListener('click', () => {
+          if (document.body.classList.contains('overview-mode')) {
+            document.body.classList.remove('overview-mode');
+            overviewBtn.setAttribute('aria-pressed', 'false');
+            goTo(idx);
+          }
+        });
+      });
+
+      const dotBtns = Array.from(dotsWrap.querySelectorAll('.dot-btn'));
+
+      function goTo(index, updateHash = true) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        dotBtns.forEach((d, i) => {
+          if (i === current) d.setAttribute('aria-current', 'step');
+          else d.removeAttribute('aria-current');
+        });
+        counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+        progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        if (updateHash) history.replaceState(null, '', `#slide-${current + 1}`);
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      overviewBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('overview-mode');
+        overviewBtn.setAttribute('aria-pressed', String(active));
+      });
+
+      // Theme toggle respecting OS preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+        themeBtn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+      applyTheme(prefersDark.matches ? 'dark' : 'light');
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target.closest('button, a, input, textarea, [role="tab"]')) {
+          if (!['PageDown', 'PageUp'].includes(e.key)) return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'g') {
+          overviewBtn.click();
+        }
+      });
+
+      const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) goTo(Number(hashMatch[1]) - 1, false);
+      else goTo(0, false);
+
+      // --- Accessible Tabs ---
+      document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panels = tabs.map((t) => document.querySelector(`[role="tabpanel"][aria-labelledby="${t.id}"]`));
+
+        function activateTab(tab) {
+          tabs.forEach((t, i) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            const panel = panels[i];
+            if (panel) {
+              if (selected) {
+                panel.removeAttribute('hidden');
+                panel.setAttribute('tabindex', '0');
+              } else {
+                panel.setAttribute('hidden', 'until-found');
+                panel.removeAttribute('tabindex');
+              }
+            }
+          });
+        }
+
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => activateTab(tab));
+          tab.addEventListener('keydown', (e) => {
+            let nextIdx = null;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            if (nextIdx !== null) {
+              e.preventDefault();
+              tabs[nextIdx].focus();
+              activateTab(tabs[nextIdx]);
+            }
+          });
+        });
+      });
+
+      // --- Verified Dataset Constants (extracted from output/*.csv) ---
+      const monthlyData = [
+        {"ym":"2023-01","arr":534000,"cust":10},{"ym":"2023-02","arr":1191000,"cust":24},{"ym":"2023-03","arr":1659600,"cust":38},
+        {"ym":"2023-04","arr":2301000,"cust":53},{"ym":"2023-05","arr":3160800,"cust":67},{"ym":"2023-06","arr":4141200,"cust":78},
+        {"ym":"2023-07","arr":5037600,"cust":93},{"ym":"2023-08","arr":5897400,"cust":108},{"ym":"2023-09","arr":6434400,"cust":119},
+        {"ym":"2023-10","arr":7029600,"cust":130},{"ym":"2023-11","arr":7164600,"cust":135},{"ym":"2023-12","arr":7854600,"cust":150},
+        {"ym":"2024-01","arr":8598600,"cust":162},{"ym":"2024-02","arr":9345000,"cust":172},{"ym":"2024-03","arr":10149600,"cust":183},
+        {"ym":"2024-04","arr":10718400,"cust":190},{"ym":"2024-05","arr":11293200,"cust":193},{"ym":"2024-06","arr":11877600,"cust":198},
+        {"ym":"2024-07","arr":12355800,"cust":206},{"ym":"2024-08","arr":12813000,"cust":215},{"ym":"2024-09","arr":13992000,"cust":227},
+        {"ym":"2024-10","arr":14332200,"cust":232},{"ym":"2024-11","arr":14938200,"cust":236},{"ym":"2024-12","arr":15516600,"cust":240},
+        {"ym":"2025-01","arr":16294800,"cust":249},{"ym":"2025-02","arr":16501800,"cust":251},{"ym":"2025-03","arr":16966200,"cust":253},
+        {"ym":"2025-04","arr":17379000,"cust":253},{"ym":"2025-05","arr":18300600,"cust":256},{"ym":"2025-06","arr":18883800,"cust":260},
+        {"ym":"2025-07","arr":19305600,"cust":265},{"ym":"2025-08","arr":20220000,"cust":270},{"ym":"2025-09","arr":20256000,"cust":273},
+        {"ym":"2025-10","arr":19973400,"cust":270},{"ym":"2025-11","arr":19861800,"cust":268},{"ym":"2025-12","arr":19595400,"cust":265}
+      ];
+
+      const quarterlyData = [
+        {"ym":"23 Q1","arr":1659600,"cust":38},{"ym":"23 Q2","arr":4141200,"cust":78},{"ym":"23 Q3","arr":6434400,"cust":119},{"ym":"23 Q4","arr":7854600,"cust":150},
+        {"ym":"24 Q1","arr":10149600,"cust":183},{"ym":"24 Q2","arr":11877600,"cust":198},{"ym":"24 Q3","arr":13992000,"cust":227},{"ym":"24 Q4","arr":15516600,"cust":240},
+        {"ym":"25 Q1","arr":16966200,"cust":253},{"ym":"25 Q2","arr":18883800,"cust":260},{"ym":"25 Q3","arr":20256000,"cust":273},{"ym":"25 Q4","arr":19595400,"cust":265}
+      ];
+
+      const NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}, text = '') {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text) node.textContent = text;
+        return node;
+      }
+      function fmtM(v) { return `€${(v / 1e6).toFixed(2)}M`; }
+      function showTip(tip, box, x, y, html) {
+        tip.innerHTML = html;
+        const rect = box.getBoundingClientRect();
+        tip.style.left = `${Math.min(Math.max(x, 45), rect.width - 130)}px`;
+        tip.style.top = `${Math.max(y - 44, 6)}px`;
+        tip.classList.add('visible');
+      }
+      function hideTip(tip) { tip.classList.remove('visible'); }
+
+      // 1. Waterfall Chart
+      (function renderWaterfall() {
+        const svg = document.getElementById('waterfallSvg');
+        const box = document.getElementById('waterfallBox');
+        const tip = document.getElementById('wfTooltip');
+        const steps = [
+          { label: 'New', start: 0, val: 21759000, end: 21759000, color: '#10b981' },
+          { label: 'Expansion', start: 21759000, val: 3313200, end: 25072200, color: '#22c55e' },
+          { label: 'Contraction', start: 25072200, val: -1151400, end: 23920800, color: '#f59e0b' },
+          { label: 'Churn', start: 23920800, val: -4325400, end: 19595400, color: '#ef4444' },
+          { label: 'Ending', start: 0, val: 19595400, end: 19595400, color: '#2563eb' }
+        ];
+        const padL = 46, padT = 22, w = 368, h = 212, maxV = 27000000;
+        const y = (v) => padT + h - (v / maxV) * h;
+
+        [0, 10e6, 20e6, 25e6].forEach((tick) => {
+          const ty = y(tick);
+          svg.appendChild(el('line', { x1: padL, y1: ty, x2: padL + w, y2: ty, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+          svg.appendChild(el('text', { x: padL - 6, y: ty + 4, 'text-anchor': 'end', 'font-size': '10', fill: 'var(--text-subtle)' }, `€${(tick / 1e6).toFixed(0)}M`));
+        });
+
+        const bw = 46, gap = 26;
+        steps.forEach((s, i) => {
+          const bx = padL + 16 + i * (bw + gap);
+          const topV = Math.max(s.start, s.end);
+          const botV = Math.min(s.start, s.end);
+          const by = y(topV);
+          const bh = Math.max(4, y(botV) - by);
+
+          if (i < steps.length - 1) {
+            const cy = y(s.end);
+            svg.appendChild(el('line', { x1: bx + bw, y1: cy, x2: bx + bw + gap, y2: cy, stroke: 'var(--text-subtle)', 'stroke-dasharray': '2 2', 'stroke-opacity': '0.6' }));
+          }
+
+          const rect = el('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: s.color, style: 'cursor:pointer' });
+          rect.addEventListener('mouseenter', () => {
+            const sign = s.label === 'Ending' ? '' : (s.val >= 0 ? '+' : '');
+            showTip(tip, box, bx * (box.clientWidth / 430), by * (box.clientHeight / 280), `<strong>${s.label} ARR</strong><br>${sign}€${s.val.toLocaleString()}`);
+          });
+          rect.addEventListener('mouseleave', () => hideTip(tip));
+          svg.appendChild(rect);
+
+          const lbl = s.label === 'Ending' ? fmtM(s.val) : `${s.val >= 0 ? '+' : '-'}${fmtM(Math.abs(s.val))}`;
+          svg.appendChild(el('text', { x: bx + bw / 2, y: by - 6, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '700', fill: 'var(--text)' }, lbl));
+          svg.appendChild(el('text', { x: bx + bw / 2, y: padT + h + 18, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: 'var(--text-muted)' }, s.label));
+        });
+      })();
+
+      // 2. ARR Trend Chart (Monthly / Quarterly)
+      const trendSvg = document.getElementById('arrTrendSvg');
+      const trendBox = document.getElementById('arrTrendBox');
+      const trendTip = document.getElementById('arrTooltip');
+      const btnM = document.getElementById('arrModeMonthly');
+      const btnQ = document.getElementById('arrModeQuarterly');
+
+      function renderArrTrend(mode) {
+        trendSvg.innerHTML = '';
+        const data = mode === 'monthly' ? monthlyData : quarterlyData;
+        const padL = 46, padT = 20, w = 536, h = 205, maxV = 22000000;
+        const x = (i) => padL + (i / (data.length - 1)) * w;
+        const y = (v) => padT + h - (v / maxV) * h;
+
+        [0, 5e6, 10e6, 15e6, 20e6].forEach((tick) => {
+          const ty = y(tick);
+          trendSvg.appendChild(el('line', { x1: padL, y1: ty, x2: padL + w, y2: ty, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+          trendSvg.appendChild(el('text', { x: padL - 6, y: ty + 4, 'text-anchor': 'end', 'font-size': '10', fill: 'var(--text-subtle)' }, `€${(tick / 1e6).toFixed(0)}M`));
+        });
+
+        // Highlight Nov-Dec 2025 source lag band in monthly mode
+        if (mode === 'monthly') {
+          const xLag = x(data.length - 3);
+          trendSvg.appendChild(el('rect', { x: xLag, y: padT, width: padL + w - xLag, height: h, fill: 'rgba(245, 158, 11, 0.14)' }));
+          trendSvg.appendChild(el('text', { x: padL + w - 4, y: padT + 14, 'text-anchor': 'end', 'font-size': '9.5', 'font-weight': '600', fill: 'var(--warning)' }, 'Source Lag'));
+        }
+
+        const defs = el('defs');
+        const grad = el('linearGradient', { id: 'arrAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+        grad.appendChild(el('stop', { offset: '0%', 'stop-color': '#2563eb', 'stop-opacity': '0.32' }));
+        grad.appendChild(el('stop', { offset: '100%', 'stop-color': '#2563eb', 'stop-opacity': '0.02' }));
+        defs.appendChild(grad);
+        trendSvg.appendChild(defs);
+
+        const pts = data.map((d, i) => `${x(i).toFixed(1)},${y(d.arr).toFixed(1)}`);
+        const areaD = `M ${x(0).toFixed(1)},${y(0).toFixed(1)} L ${pts.join(' L ')} L ${x(data.length - 1).toFixed(1)},${y(0).toFixed(1)} Z`;
+        trendSvg.appendChild(el('path', { d: areaD, fill: 'url(#arrAreaGrad)' }));
+        trendSvg.appendChild(el('path', { d: `M ${pts.join(' L ')}`, fill: 'none', stroke: '#2563eb', 'stroke-width': '2.6', 'stroke-linejoin': 'round' }));
+
+        data.forEach((d, i) => {
+          const px = x(i), py = y(d.arr);
+          const showLabel = mode === 'quarterly' ? (i % 2 === 0 || i === data.length - 1) : (i % 6 === 0 || i === data.length - 1);
+          if (showLabel) {
+            trendSvg.appendChild(el('text', { x: px, y: padT + h + 18, 'text-anchor': 'middle', 'font-size': '9.5', fill: 'var(--text-subtle)' }, d.ym));
+          }
+          const hit = el('circle', { cx: px, cy: py, r: mode === 'monthly' ? 5 : 6, fill: d.ym.startsWith('2025-11') || d.ym.startsWith('2025-12') ? '#f59e0b' : '#2563eb', stroke: 'var(--surface)', 'stroke-width': '1.5', style: 'cursor:pointer' });
+          hit.addEventListener('mouseenter', () => {
+            showTip(trendTip, trendBox, px * (trendBox.clientWidth / 600), py * (trendBox.clientHeight / 265), `<strong>${d.ym}</strong><br>ARR: €${d.arr.toLocaleString()}<br>Active Cust: ${d.cust}`);
+          });
+          hit.addEventListener('mouseleave', () => hideTip(trendTip));
+          trendSvg.appendChild(hit);
+        });
+      }
+      renderArrTrend('monthly');
+      btnM.addEventListener('click', () => {
+        btnM.setAttribute('aria-pressed', 'true'); btnQ.setAttribute('aria-pressed', 'false'); renderArrTrend('monthly');
+      });
+      btnQ.addEventListener('click', () => {
+        btnQ.setAttribute('aria-pressed', 'true'); btnM.setAttribute('aria-pressed', 'false'); renderArrTrend('quarterly');
+      });
+
+      // 3. Segment Chart
+      (function renderSegments() {
+        const svg = document.getElementById('segmentSvg');
+        const box = document.getElementById('segmentBox');
+        const tip = document.getElementById('segTooltip');
+        const segs = [
+          { name: 'SMB', exp: 1675200, chn: 1410000, con: 643200 },
+          { name: 'Mid-market', exp: 1204800, chn: 1906200, con: 369000 },
+          { name: 'Enterprise', exp: 433200, chn: 1009200, con: 139200 }
+        ];
+        const padL = 46, padT = 24, w = 530, h = 195, maxV = 2200000;
+        const y = (v) => padT + h - (v / maxV) * h;
+
+        [0, 0.5e6, 1.0e6, 1.5e6, 2.0e6].forEach((tick) => {
+          const ty = y(tick);
+          svg.appendChild(el('line', { x1: padL, y1: ty, x2: padL + w, y2: ty, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+          svg.appendChild(el('text', { x: padL - 6, y: ty + 4, 'text-anchor': 'end', 'font-size': '10', fill: 'var(--text-subtle)' }, `€${(tick / 1e6).toFixed(1)}M`));
+        });
+
+        const grpW = w / segs.length;
+        segs.forEach((s, i) => {
+          const gx = padL + i * grpW + 32;
+          const bars = [
+            { label: 'Expansion ARR', val: s.exp, color: '#10b981' },
+            { label: 'Churn ARR (loss)', val: s.chn, color: '#ef4444' },
+            { label: 'Contraction ARR (loss)', val: s.con, color: '#f59e0b' }
+          ];
+          bars.forEach((b, j) => {
+            const bx = gx + j * 36;
+            const by = y(b.val);
+            const bh = Math.max(4, padT + h - by);
+            const r = el('rect', { x: bx, y: by, width: 28, height: bh, rx: 5, fill: b.color, style: 'cursor:pointer' });
+            r.addEventListener('mouseenter', () => showTip(tip, box, bx * (box.clientWidth / 600), by * (box.clientHeight / 265), `<strong>${s.name} · ${b.label}</strong><br>€${b.val.toLocaleString()}`));
+            r.addEventListener('mouseleave', () => hideTip(tip));
+            svg.appendChild(r);
+            svg.appendChild(el('text', { x: bx + 14, y: by - 5, 'text-anchor': 'middle', 'font-size': '9.5', 'font-weight': '700', fill: 'var(--text)' }, fmtM(b.val)));
+          });
+          svg.appendChild(el('text', { x: gx + 50, y: padT + h + 20, 'text-anchor': 'middle', 'font-size': '11.5', 'font-weight': '700', fill: 'var(--text)' }, s.name));
+        });
+
+        // Legend
+        [['Expansion', '#10b981', 340], ['Churn', '#ef4444', 430], ['Contraction', '#f59e0b', 500]].forEach(([lbl, clr, lx]) => {
+          svg.appendChild(el('rect', { x: lx, y: 6, width: 10, height: 10, rx: 2, fill: clr }));
+          svg.appendChild(el('text', { x: lx + 14, y: 15, 'font-size': '10', fill: 'var(--text-muted)' }, lbl));
+        });
+      })();
+
+      // 4. PS Regional Chart
+      (function renderPsRegion() {
+        const svg = document.getElementById('psRegionSvg');
+        const regs = [
+          { name: 'Europe', rev: 25488143.44, rph: 150.63 },
+          { name: 'N. America', rev: 18283910.10, rph: 150.63 },
+          { name: 'APAC', rev: 14059976.15, rph: 151.49 },
+          { name: 'Mid East', rev: 8677014.74, rph: 155.33 },
+          { name: 'LATAM', rev: 7388752.15, rph: 155.72 }
+        ];
+        const padL = 44, padT = 22, w = 438, h = 175, maxV = 28000000;
+        const y = (v) => padT + h - (v / maxV) * h;
+
+        [0, 10e6, 20e6].forEach((tick) => {
+          const ty = y(tick);
+          svg.appendChild(el('line', { x1: padL, y1: ty, x2: padL + w, y2: ty, stroke: 'var(--border)', 'stroke-dasharray': '3 3' }));
+          svg.appendChild(el('text', { x: padL - 6, y: ty + 4, 'text-anchor': 'end', 'font-size': '10', fill: 'var(--text-subtle)' }, `€${(tick / 1e6).toFixed(0)}M`));
+        });
+
+        const bw = 54, gap = 28;
+        regs.forEach((r, i) => {
+          const bx = padL + 18 + i * (bw + gap);
+          const by = y(r.rev);
+          const bh = padT + h - by;
+          const color = i === 0 ? '#2563eb' : (i === 4 ? '#f59e0b' : '#3b82f6');
+          svg.appendChild(el('rect', { x: bx, y: by, width: bw, height: bh, rx: 6, fill: color }));
+          svg.appendChild(el('text', { x: bx + bw / 2, y: by - 6, 'text-anchor': 'middle', 'font-size': '10', 'font-weight': '700', fill: 'var(--text)' }, fmtM(r.rev)));
+          svg.appendChild(el('text', { x: bx + bw / 2, y: padT + h + 16, 'text-anchor': 'middle', 'font-size': '10.5', 'font-weight': '600', fill: 'var(--text-muted)' }, r.name));
+          svg.appendChild(el('text', { x: bx + bw / 2, y: padT + h + 30, 'text-anchor': 'middle', 'font-size': '9.5', fill: 'var(--text-subtle)' }, `€${r.rph.toFixed(0)}/hr`));
+        });
+      })();
+    })();
+  </script>
 </body>
 </html>

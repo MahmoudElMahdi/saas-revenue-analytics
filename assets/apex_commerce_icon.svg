@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Apex Commerce Icon">
+  <defs>
+    <linearGradient id="apexBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="apexPeak" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="apexFacet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded container -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#apexBg)"/>
+
+  <!-- Subtle ascending analytics grid bars -->
+  <rect x="30" y="76" width="10" height="22" rx="3" fill="#3B82F6" opacity="0.35"/>
+  <rect x="46" y="62" width="10" height="36" rx="3" fill="#3B82F6" opacity="0.55"/>
+
+  <!-- Geometric Apex "A" Peak + Commerce Arrow -->
+  <path d="M64 26 L98 96 L80 96 L64 60 L48 96 L30 96 Z" fill="url(#apexPeak)"/>
+  <path d="M64 26 L98 96 L80 96 L64 60 Z" fill="url(#apexFacet)" opacity="0.85"/>
+
+  <!-- Emerald SaaS growth node at the apex -->
+  <circle cx="64" cy="24" r="5.5" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+</svg>
