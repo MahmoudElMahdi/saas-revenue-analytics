@@ -198,5 +198,5 @@ Open [`presentation/Apex_Commerce_Executive_Presentation.html`](presentation/Ape
 
 ## 👤 Author
 **Mahmoud Elmahdy**  
-*Senior Data Analyst / BI Engineer*  
-* [LinkedIn](https://www.linkedin.com/in/mahmoud-elmahdy/) • [Portfolio](https://mahmoud-elmahdy.github.io)
+* Data Analyst / BI Developer*  
+* [LinkedIn](https://www.linkedin.com/in/mahmoud-elmahdy/) • [Portfolio](https://mahmoud-elmahdy.vercel.app/)
