@@ -3,6 +3,7 @@
 </p>
 
 # Apex Commerce — B2B SaaS Financial & Subscription Analytics
+🚀 **[Launch Live Interactive Power BI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiNTBiNWVkM2QtMTUwZi00ZjlhLTg0NzgtMTNiOWFlNTUzMWI1IiwidCI6IjFjMDczMzM0LWM0M2QtNGY2NC1hZjY1LWI3MmM2Y2UwMGI0MCJ9)**
 
 [![Power BI](https://img.shields.io/badge/Power_BI-PBIP_&_Semantic_Model-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
