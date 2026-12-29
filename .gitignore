@@ -10,7 +10,15 @@ __pycache__/
 env/
 venv/
 
-# OS / Editor
+# OS & Office temp files
 .DS_Store
 Thumbs.db
 *.tmp
+~$*
+
+# Power BI local cache & user settings
+*.abf
+localSettings.json
+.pbi/localSettings.json
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
